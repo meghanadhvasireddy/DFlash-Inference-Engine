@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dflash_engine"
+version = "0.1.0"
+description = "Systematic bottleneck elimination, CUDA-graph/Triton speedrun engine, and training-free adaptive block sizing for DFlash speculative decoding."
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.51.0",
+    "tokenizers>=0.21.0",
+    "huggingface-hub>=0.28.0",
+    "safetensors>=0.4.5",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "matplotlib>=3.9.0",
+    "requests>=2.32.0",
+    "tqdm>=4.66.0",
+    "datasets>=3.0.0",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.24.0", "mlx-lm>=0.24.0"]
+cuda = ["triton>=3.1.0"]
+vllm = ["vllm>=0.28.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+dflash_engine = "dflash_engine.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dflash_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

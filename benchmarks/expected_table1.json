@@ -1,0 +1,87 @@
+{
+  "paper": {
+    "title": "DFlash: Block Diffusion for Flash Speculative Decoding",
+    "authors": ["Jian Chen", "Yesheng Liang", "Zhijian Liu"],
+    "venue": "ICML 2026",
+    "arxiv_id": "2602.06036v2",
+    "repo": "https://github.com/z-lab/dflash",
+    "hardware_table1": "NVIDIA H200 (Transformers backend, max_new_tokens=2048, thinking=off)",
+    "hardware_sglang": "NVIDIA B200 (SGLang FA4, Spec-v2 overlap)"
+  },
+  "table1_qwen3_8b_greedy": {
+    "model": "Qwen/Qwen3-8B",
+    "draft": "z-lab/Qwen3-8B-DFlash-b16",
+    "block_size": 16,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "tasks": {
+      "gsm8k":         {"category": "math", "dflash_speedup": 5.15, "dflash_tau": 6.54, "eagle3_16_speedup": 1.94, "eagle3_60_speedup": 2.23},
+      "math500":       {"category": "math", "dflash_speedup": 6.08, "dflash_tau": 7.87, "eagle3_16_speedup": 1.81, "eagle3_60_speedup": 2.05},
+      "aime25":        {"category": "math", "dflash_speedup": 5.62, "dflash_tau": 7.08, "eagle3_16_speedup": 1.79, "eagle3_60_speedup": 2.05},
+      "humaneval":     {"category": "code", "dflash_speedup": 5.14, "dflash_tau": 6.50, "eagle3_16_speedup": 1.89, "eagle3_60_speedup": 2.17},
+      "mbpp":          {"category": "code", "dflash_speedup": 4.65, "dflash_tau": 5.95, "eagle3_16_speedup": 1.69, "eagle3_60_speedup": 1.93},
+      "livecodebench": {"category": "code", "dflash_speedup": 5.51, "dflash_tau": 7.27, "eagle3_16_speedup": 1.57, "eagle3_60_speedup": 1.81},
+      "mt-bench":      {"category": "chat", "dflash_speedup": 2.75, "dflash_tau": 4.24, "eagle3_16_speedup": 1.63, "eagle3_60_speedup": 1.90}
+    },
+    "average": {"dflash_speedup": 4.86, "dflash_tau": 6.49, "eagle3_16_speedup": 1.76, "eagle3_60_speedup": 2.02}
+  },
+  "table1_qwen3_4b_greedy": {
+    "model": "Qwen/Qwen3-4B",
+    "draft": "z-lab/Qwen3-4B-DFlash-b16",
+    "block_size": 16,
+    "temperature": 0.0,
+    "max_new_tokens": 2048,
+    "tasks": {
+      "gsm8k":         {"dflash_speedup": 5.15, "dflash_tau": 6.53},
+      "math500":       {"dflash_speedup": 6.09, "dflash_tau": 7.84},
+      "aime25":        {"dflash_speedup": 5.68, "dflash_tau": 7.27},
+      "humaneval":     {"dflash_speedup": 5.21, "dflash_tau": 6.64},
+      "mbpp":          {"dflash_speedup": 4.78, "dflash_tau": 6.09},
+      "livecodebench": {"dflash_speedup": 5.41, "dflash_tau": 7.09},
+      "mt-bench":      {"dflash_speedup": 2.85, "dflash_tau": 4.35}
+    },
+    "average": {"dflash_speedup": 4.91, "dflash_tau": 6.54}
+  },
+  "table3_sglang_qwen3_8b": {
+    "hardware": "NVIDIA B200 (SGLang FA4)",
+    "math500": {
+      "avg_tau": 8.01,
+      "concurrency": {
+        "1":  {"baseline_tps": 230,  "dflash_tps": 1175,  "speedup": 5.1},
+        "4":  {"baseline_tps": 861,  "dflash_tps": 3884,  "speedup": 4.5},
+        "8":  {"baseline_tps": 1666, "dflash_tps": 7485,  "speedup": 4.5},
+        "16": {"baseline_tps": 3133, "dflash_tps": 12268, "speedup": 3.9},
+        "32": {"baseline_tps": 5694, "dflash_tps": 16076, "speedup": 2.8}
+      }
+    },
+    "humaneval": {
+      "avg_tau": 6.50,
+      "concurrency": {
+        "1":  {"baseline_tps": 229,  "dflash_tps": 955,   "speedup": 4.2},
+        "4":  {"baseline_tps": 868,  "dflash_tps": 3092,  "speedup": 3.6},
+        "8":  {"baseline_tps": 1649, "dflash_tps": 6010,  "speedup": 3.6},
+        "16": {"baseline_tps": 3253, "dflash_tps": 9919,  "speedup": 3.0},
+        "32": {"baseline_tps": 5462, "dflash_tps": 13116, "speedup": 2.4}
+      }
+    }
+  },
+  "table4_long_context_qwen35_27b": {
+    "hotpotqa":   {"1k": [4.91, 4.99], "2k": [4.97, 5.06], "4k": [4.91, 5.41], "8k": [4.46, 5.76], "16k": [3.61, 6.05]},
+    "qasper":     {"1k": [5.27, 5.38], "2k": [5.50, 5.67], "4k": [5.17, 5.80], "8k": [4.17, 5.62], "16k": [3.57, 6.00]},
+    "gov_report": {"1k": [4.53, 4.53], "2k": [4.35, 4.38], "4k": [3.93, 4.25], "8k": [3.32, 4.04], "16k": [2.67, 3.81], "32k": [2.09, 3.56]}
+  },
+  "table8_block_size_generalization": {
+    "b16_to_b16": {"math500": [4.64, 6.33], "humaneval": [3.96, 5.29], "mt-bench": [2.23, 3.50]},
+    "b16_to_b8":  {"math500": [3.87, 5.09], "humaneval": [3.39, 4.44], "mt-bench": [2.12, 3.18]},
+    "b8_to_b16":  {"math500": [3.78, 5.02], "humaneval": [3.24, 4.28], "mt-bench": [2.09, 3.09]},
+    "b8_to_b8":   {"math500": [3.97, 5.21], "humaneval": [3.53, 4.61], "mt-bench": [2.22, 3.29]}
+  },
+  "table12_vllm_qwen35_9b": {
+    "concurrency": {
+      "1":  {"math500": [849, 4.0],  "humaneval": [969, 4.6],   "mt-bench": [627, 3.0]},
+      "8":  {"math500": [5096, 3.2], "humaneval": [5434, 3.4],  "mt-bench": [3536, 2.2]},
+      "16": {"math500": [7669, 2.5], "humaneval": [8131, 2.7],  "mt-bench": [5297, 1.7]},
+      "32": {"math500": [9836, 1.9], "humaneval": [10258, 2.1], "mt-bench": [6787, 1.3]}
+    }
+  }
+}

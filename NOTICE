@@ -1,0 +1,12 @@
+DFlash Engine
+Copyright 2026 DFlash Engine Contributors
+
+This project builds upon and benchmarks against:
+- DFlash: Block Diffusion for Flash Speculative Decoding
+  Jian Chen, Yesheng Liang, Zhijian Liu (UC San Diego, ICML 2026, arXiv:2602.06036)
+  https://github.com/z-lab/dflash (MIT License)
+- Architectural methodology, paired-ablation protocol, and provenance audit design
+  inspired by RapidTinyRec (https://github.com/amilcodes/RapidTinyRec, Apache-2.0).
+
+All benchmark baselines from arXiv:2602.06036 Table 1, Table 3, Table 4, Table 8,
+and Table 12 are attributed directly to Chen et al. (2026).

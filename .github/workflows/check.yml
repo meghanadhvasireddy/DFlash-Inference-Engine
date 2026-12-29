@@ -1,0 +1,21 @@
+name: DFlash Engine Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-and-exactness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies (CPU)
+        run: |
+          pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Run unit, exactness, and provenance audit tests
+        run: pytest -v
