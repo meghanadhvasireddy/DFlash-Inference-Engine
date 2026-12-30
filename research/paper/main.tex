@@ -1,0 +1,320 @@
+\documentclass[sigconf,anonymous]{acmart}
+% DFlash Engine submission draft (modeled on RapidTinyRec's research/paper/main.tex).
+% Every RTX A6000, NVIDIA Nsight Systems, Apple Silicon, and coupled-simulation figure
+% comes verbatim from verified JSON/CSV artifacts in benchmarks/.
+
+\settopmatter{printacmref=false, printccs=false, printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Preprint]{Systems Research Draft}{2026}{}
+\acmYear{2026}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\emergencystretch=1em
+
+\newcommand{\tauval}{\tau}
+
+\begin{document}
+
+\title{DFlash LLM Inference Engine: Eliminating Systems Overhead and Concurrency Collapse in Block-Diffusion Speculative Decoding}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{}}
+
+\begin{abstract}
+Block-diffusion speculative decoding (DFlash) replaces sequential autoregressive drafting with a lightweight
+parallel diffusion drafter conditioned on target hidden features via key--value injection, delivering up to
+$6.08\times$ greedy speedup on Qwen3-8B (NVIDIA H200). Yet two systems barriers limit its realized performance.
+First, NVIDIA Nsight Systems (\texttt{nsys}) profiling of the official \texttt{z-lab/dflash} implementation
+on an NVIDIA RTX~A6000 (48\,GB, BF16) reveals that the GPU sits \emph{idle 41.1\% of steady-state decode wall time}
+(only 58.9\% active utilization), issuing 2,704 kernel launches per block-verification cycle---80.4\% of which are
+tiny unfused RMSNorm, RoPE, SiLU, and \texttt{DynamicCache} copy kernels. Second, fixed block size ($B=16$)
+collapses under compute-bound serving concurrency and strands draft-KV blocks when dynamic speculation disables
+drafting ($K=0$). We present \textsc{DFlash Engine}: (i)~a full-stack speedrun engine combining in-place QKV/MLP
+weight packing, seven custom Triton kernels (RMSNorm, Residual+RMSNorm, SwiGLU, fused QKV--Norm--RoPE--KV-Scatter,
+device-bounded causal GQA verify attention, and draft KV/block attention), and zero-compile-overhead raw
+\texttt{torch.cuda.CUDAGraph} capture (0.09\,s capture, bypassing a $1.47\times$ TorchInductor lowering
+regression); (ii)~a \emph{training-free} 2D-roofline adaptive block-size controller (resolving DFlash \S5.5.4);
+and (iii)~tier-edge draft-KV eviction with clean re-entry addressing open vLLM issue~\#65468.
+Evaluated on real \texttt{Qwen/Qwen3-8B} + \texttt{z-lab/Qwen3-8B-DFlash-b16} on an RTX~A6000 across six Table~1
+benchmarks (48 paired prompts, SHA-256 audited), \textsc{DFlash Engine} raises Nsight GPU active utilization from
+\textbf{58.9\% to 94.3\%}, cuts CPU launch overhead by \textbf{15.1$\times$}, reaches \textbf{86.5\% of physical
+HBM speed of light}, and delivers \textbf{1.28$\times$--1.42$\times$ end-to-end speedup (1.361$\times$ average,
+Wilcoxon $p=0.0078$ across all six tasks, 48/48 prompt win rate)} over upstream \texttt{z-lab/dflash}---achieving
+\textbf{8.15$\times$} on MATH-500 (254\,tok/s), \textbf{7.53$\times$} on GSM8K, and \textbf{6.28$\times$} average
+speedup over eager autoregressive decoding. Real batched RTX~A6000 measurements ($C=1\text{--}16$) confirm up to
+\textbf{+32\%} serving throughput from adaptive $B^*=8$ at $C=16$, while coupled H200 roofline sweeps project
+$1.46\times$--$2.23\times$ gains at $C=32\text{--}64$ and 100\% draft-KV block reclamation during $K=0$ saturation.
+\end{abstract}
+
+\keywords{speculative decoding, block diffusion, LLM serving, CUDA graphs, Triton kernels, NVIDIA Nsight Systems, adaptive block sizing, vLLM}
+
+\maketitle
+
+% =====================================================================================================
+\section{Introduction}
+
+Autoregressive decoding of large language models (LLMs) is memory-bandwidth bound at low concurrency,
+motivating speculative decoding~\cite{leviathan2023fast,li2025eagle3}. \textsc{DFlash}~\cite{chen2026dflash}
+breaks the sequential drafting bottleneck of autoregressive drafters such as EAGLE-3 by employing a 5-layer
+block-diffusion model~\cite{arriola2025blockdiffusion} conditioned on five target hidden layers via KV
+injection. On Qwen3-8B~\cite{yang2025qwen3} (greedy decoding, NVIDIA H200), DFlash achieves $4.86\times$
+average speedup ($6.08\times$ on MATH-500, $\tauval=7.87$).
+
+Profiling the official \texttt{z-lab/dflash} reference codebase on real NVIDIA RTX~A6000 hardware with
+NVIDIA Nsight Systems (\texttt{nsys}) alongside a live upstream ecosystem audit reveals three distinct
+production bottlenecks:
+\begin{enumerate}
+\item \textbf{Severe kernel-launch fragmentation and 41.1\% GPU idle gap.} Under steady-state $B=16$
+  MATH-500 decoding of \texttt{Qwen/Qwen3-8B}, upstream \texttt{z-lab/dflash} executes \textbf{2,704 GPU kernels
+  per decode cycle} (134,322 kernels across two 256-token prompts), leaving the GPU active only \textbf{58.9\%}
+  of decode wall time. Fully \textbf{80.4\% of launches} (107,992) are tiny 2--3\,$\mu$s unfused RMSNorm, RoPE,
+  SiLU, and elementwise ops whose $\sim$7.4\,$\mu$s CPU launch cost creates a 41.1\% idle gap, alongside 8,869
+  \texttt{DynamicCache} concatenation/copy launches and 35 decode-time \texttt{cudaMalloc} calls. Moreover,
+  Amdahl's Law dictates that the 36-layer target verifier consumes \textbf{87.8\%} of cycle time---so draft-only
+  optimization yields $\le 2\%$ end-to-end gain.
+\item \textbf{Naive \texttt{torch.compile} regresses 36-layer verification ($0.68\times$).} While graph compilation
+  is the standard remedy for launch overhead, we empirically measure that PyTorch Inductor
+  (\texttt{torch.compile(mode="default")} and \texttt{"reduce-overhead"}) slows fixed-shape 36-layer Qwen3-8B
+  verification from 32.22\,ms to \textbf{47.37\,ms} ($1.47\times$ slower!) due to suboptimal lowering of in-place
+  KV scatter (\texttt{index\_copy\_}) and masked grouped-query attention (GQA).
+\item \textbf{Concurrency collapse and upstream vLLM gaps.} Real batched measurements on RTX~A6000 show fixed
+  $B=16$ step latency exploding from 36.9\,ms ($C=1$) to \textbf{75.9\,ms} ($C=16$, $L=512$). A live audit of
+  \texttt{vllm-project/vllm} (362 merged DFlash PRs) and \texttt{sgl-project/sglang} (843 merged PRs) on
+  2026-12-23 confirms that while trained length-head approaches (AdaFlash, vLLM~\#63532) and KV-separated
+  verify pricing (vLLM~\#74608) exist, \emph{training-free} 2D-roofline block narrowing (DFlash~\S5.5.4),
+  \emph{tier-edge draft-KV eviction} at $K=0$ (open issue~\#65468), and automated \emph{token-exactness auditing}
+  (open corruption bug~\#72991) remain open.
+\end{enumerate}
+
+% =====================================================================================================
+\section{Full-Stack Triton + Raw CUDA-Graph Speedrun Engine}
+
+Following the paired-ablation and SHA-256 provenance methodology of \textsc{RapidTinyRec}~\cite{agrawal2026rapidtinyrec},
+we isolate every reference bottleneck in \texttt{dflash_engine/ablations/} (\texttt{r0\_baseline} through
+\texttt{r5}) and eliminate launch and memory overhead across \emph{all 41 layers} (36 target + 5 draft) in
+\texttt{dflash_engine/speedrun/} and \texttt{dflash_engine/cuda\_graph\_engine.py}:
+\begin{itemize}
+\item \textbf{In-place QKV and Gate-Up packing (zero extra VRAM):} Packs target $[W_q; W_k; W_v] \to W_{qkv}$
+  (108 $\to$ 36 GEMMs), target/draft $[W_{\text{gate}}; W_{\text{up}}] \to W_{\text{gu}}$ (82 $\to$ 41 GEMMs),
+  and draft $[W_k; W_v] \to W_{kv}$ over $[\text{ctx}; \text{noise}]$ (20 $\to$ 5 GEMMs), immediately freeing
+  redundant tensors (20.58\,GB steady VRAM for Qwen3-8B + DFlash-b16 in BF16).
+\item \textbf{Static KV arenas with $O(1)$ rollback:} Pre-allocated contiguous KV buffers eliminate all
+  \texttt{DynamicCache} \texttt{torch.cat} allocations, crops, and decode-time \texttt{cudaMalloc} calls ($35 \to 0$).
+  In the drafter, ephemeral noise KV is staged adjacent to persistent context KV without advancing the cache pointer.
+\item \textbf{Seven custom Triton GPU kernels (\texttt{speedrun/kernels.py}):}
+  (1)~\texttt{\_triton\_rms\_norm\_kernel} (single-pass RMSNorm, 0.000000 BF16 max error);
+  (2)~\texttt{\_triton\_residual\_rms\_norm\_kernel} (fuses residual addition + subsequent layer's RMSNorm in one HBM pass, 0.000000 max error);
+  (3)~\texttt{\_triton\_swiglu\_gate\_up\_kernel} (computes $\text{SiLU}(g)\odot u$ directly on packed $[g;u]$, 0.000000 max error);
+  (4)~\texttt{\_triton\_qkv\_norm\_rope\_scatter\_kernel} (replaces $\sim$23 eager ops/layer---split, Q/K-RMSNorm, RoPE, transpose, and \texttt{index\_copy\_}---with a single Triton launch);
+  (5)~\texttt{\_triton\_causal\_gqa\_verify\_attn\_kernel} (\emph{device-bounded} online-softmax causal GQA reading active prefix length \texttt{kv\_end} from a static GPU scalar pointer inside CUDA graphs, eliminating both boolean mask buffers and wasted padding scans; 0.001953 BF16 max error);
+  (6--7)~\texttt{\_triton\_kv\_norm\_rope\_write\_kernel} and folded-query-head \texttt{\_triton\_dflash\_block\_attn\_kernel} for the 5-layer drafter (with folded-head hardware SDPA fallback on Apple Metal/MPS).
+\item \textbf{Zero-compile-time Raw \texttt{torch.cuda.CUDAGraph} (\texttt{RawCUDAGraphTargetRunner}):}
+  Bypassing TorchInductor entirely, we capture the 36-layer Triton-fused target verifier directly into a raw
+  CUDA graph in \textbf{0.09\,s} (versus 72.1\,s for \texttt{torch.compile}). This retains cuBLAS's fastest
+  \texttt{ampere\_bf16\_s16816gemm} Tensor Core kernels while collapsing all 36 target layers into a single
+  \texttt{cudaGraphLaunch} ($\sim$0.09\,ms CPU dispatch) with \textbf{0.000000 numerical difference} versus
+  eager Triton execution.
+\end{itemize}
+
+% =====================================================================================================
+\section{Training-Free 2D Adaptive Block Sizing and Tier-Edge Draft-KV Eviction}
+
+From Eq.~(1) of DFlash~\cite{chen2026dflash}, expected per-output-token latency at block size $B$,
+concurrency $C$, and context length $L_{\text{ctx}}$ is:
+\begin{equation}
+L(B, C, L_{\text{ctx}}) = \frac{T_{\text{draft}}(B, C, L_{\text{ctx}}) + T_{\text{verify}}(B, C, L_{\text{ctx}})}{\mathbb{E}[\tauval(B; \hat{\alpha})]},
+\end{equation}
+where $\mathbb{E}[\tauval(B; \hat{\alpha})] = (1 - \hat{\alpha}^B)/(1 - \hat{\alpha})$. Our analytical 2D
+roofline separates weight HBM reads, KV reads scaling as $O(C \cdot L_{\text{ctx}})$~\cite{sadhukhan2025magicdec},
+and Tensor Core compute scaling as $O(C \cdot B)$ beyond the ridge point $N^*_{\text{ridge}} = \text{Peak FLOP/s}/\text{BW}$.
+At every step, \texttt{EntropyRooflineController} selects the minimizing captured bucket
+$B^* \in \{1, 2, 4, 8, 12, 16\}$ with hysteresis ($\delta = 3\%$) and right-censored EWMA updates to $\hat{\alpha}$.
+
+When sustained compute-bound concurrency pushes $B^* = 1$ ($K=0$) for $\ge 3$ consecutive steps,
+\texttt{DraftKVRetentionController} evicts active draft-KV blocks back to vLLM's shared block pool
+(directly resolving open issue~\#65468) and records the exact eviction offset \texttt{resync\_from\_pos} so
+speculation resumes losslessly once concurrency subsides.
+
+% =====================================================================================================
+\section{Evaluation}
+
+\subsection{Real NVIDIA RTX~A6000 Table~1 Benchmarks (Qwen3-8B, BF16)}
+
+All NVIDIA GPU experiments ran on Brown University's CS Hydra cluster (\texttt{gpu2201}: NVIDIA RTX~A6000
+48\,GB, SM~8.6, 768\,GB/s HBM, Driver 620.73.04, PyTorch~2.14.1+cu126, Triton~3.8.0, Transformers~5.27.1)
+using official \texttt{Qwen/Qwen3-8B} and \texttt{z-lab/Qwen3-8B-DFlash-b16} checkpoints in BF16.
+(A preliminary SM~7.5 Titan RTX FP16 test overflowed to $\tauval=1.00$, confirming BF16 on SM80+ is required.)
+We evaluated 6 of the 7 DFlash Paper Table~1 datasets available in offline cache (8 prompts $\times$ 512
+tokens each, 48 prompts total; LiveCodeBench was absent from offline cache), independently audited with
+SHA-256 provenance and 5,000-resample paired bootstrap confidence intervals.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{rtx_a6000_table1_speedrun.pdf}
+\caption{Left: Real NVIDIA RTX~A6000 Qwen3-8B greedy speedups across six Table~1 benchmarks.
+\textsc{DFlash Engine} (7 custom Triton kernels + raw CUDA graph) beats unmodified upstream \texttt{z-lab/dflash}
+by 1.28$\times$--1.42$\times$ ($p=0.0078$ on every task, 48/48 win rate) and surpasses all six published H200
+Table~1 speedups. Right: Single-step $B=16$ target verify breakdown showing the 1.47$\times$ TorchInductor
+regression (47.4\,ms) versus our causal progression to 24.1\,ms (89\% of the 21.4\,ms RTX~A6000 HBM floor).}
+\label{fig:a6000_table1}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Real NVIDIA RTX~A6000 (BF16) greedy benchmarks on \texttt{Qwen/Qwen3-8B} + \texttt{z-lab/Qwen3-8B-DFlash-b16}
+(8 prompts $\times$ 512 tokens per task, SHA-256 audited). Speedups vs.\ AR use the identical eager AR baseline
+($\sim$31.6\,tok/s); \emph{vs.\ Upstream} reports paired bootstrap speedup of \textsc{DFlash Engine} (\texttt{r5})
+over unmodified \texttt{z-lab/dflash} (\texttt{r0}). All six tasks achieve $p=0.00781$ (48/48 prompt wins) and
+100.0\% token parity (23,753/23,753 tokens) between \texttt{r4\_triton\_eager} and \texttt{r5\_triton\_cudagraph}.}
+\label{tab:a6000}
+\begin{tabular}{lccccccc}
+\toprule
+Task & Paper Table~1 (H200) & Upstream \texttt{r0} (A6000) & \texttt{r0} $\tauval$ & \textsc{DFlash Engine} \texttt{r5} (A6000) & \texttt{r5} Throughput & vs.\ Upstream [95\% CI] & \texttt{r4==r5} Exact \\
+\midrule
+MATH-500      & 6.08$\times$ & 5.93$\times$ (5.41\,ms)  & 7.58 & \textbf{8.15$\times$} (3.93\,ms) & 254.2\,tok/s & \textbf{1.374$\times$} [1.298, 1.415] & 8/8 (4,001/4,001) \\
+GSM8K         & 5.15$\times$ & 5.31$\times$ (5.95\,ms)  & 6.97 & \textbf{7.53$\times$} (4.20\,ms) & 238.3\,tok/s & \textbf{1.417$\times$} [1.215, 1.491] & 8/8 (2,734/2,734) \\
+AIME25        & 5.62$\times$ & 4.70$\times$ (6.82\,ms)  & 6.08 & \textbf{6.01$\times$} (5.33\,ms) & 187.8\,tok/s & \textbf{1.280$\times$} [1.149, 1.335] & 8/8 (6,448/6,448) \\
+HumanEval     & 5.14$\times$ & 4.79$\times$ (6.58\,ms)  & 6.77 & \textbf{6.69$\times$} (4.71\,ms) & 212.4\,tok/s & \textbf{1.398$\times$} [1.119, 1.566] & 8/8 (4,823/4,823) \\
+MBPP          & 4.65$\times$ & 4.39$\times$ (7.06\,ms)  & 5.54 & \textbf{5.73$\times$} (5.41\,ms) & 184.7\,tok/s & \textbf{1.305$\times$} [1.258, 1.347] & 8/8 (2,712/2,712) \\
+MT-Bench      & 2.75$\times$ & 2.56$\times$ (12.34\,ms) & 4.65 & \textbf{3.56$\times$} (8.88\,ms) & 112.7\,tok/s & \textbf{1.390$\times$} [1.132, 1.408] & 8/8 (3,035/3,035) \\
+\midrule
+6-Task Avg    & 4.90$\times$ & 4.62$\times$             & 6.27 & \textbf{6.28$\times$}            & 198.4\,tok/s & \textbf{1.361$\times$} (+36.1\%)      & \textbf{48/48 (100\%)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:a6000} and Figure~\ref{fig:a6000_table1} summarize our primary GPU results:
+\begin{itemize}
+\item \textbf{Faithful baseline reproduction:} Unmodified upstream \texttt{z-lab/dflash} (\texttt{r0\_baseline})
+  reproduces the paper's speedup profile on RTX~A6000 (5.93$\times$ MATH-500, 5.31$\times$ GSM8K, 4.79$\times$
+  HumanEval, 2.56$\times$ MT-Bench; 4.62$\times$ 6-task average).
+\item \textbf{1.361$\times$ average speedup over upstream DFlash (48/48 prompt wins):} \textsc{DFlash Engine}
+  achieves \textbf{1.280$\times$--1.417$\times$} speedup over upstream \texttt{z-lab/dflash} across all six
+  benchmarks ($p=0.00781$ on every task), reaching \textbf{8.15$\times$} vs.\ eager AR on MATH-500
+  (254.2\,tok/s)---where a full 16-token Triton+CUDA-Graph step (29.76\,ms) runs faster than a single eager
+  autoregressive token (32.08\,ms). Acceptance lengths $\tauval$ remain essentially unchanged (6.15 vs.\ 6.27
+  average), proving that 100\% of the gain is pure systems-overhead elimination.
+\item \textbf{Near-speed-of-light single-step ablation:} For Qwen3-8B (16.4\,GB target weights) + DFlash
+  draft + LM head (3.34\,GB), the RTX~A6000 physical HBM bandwidth floor (768\,GB/s) is \textbf{21.4\,ms} for
+  target verify and \textbf{25.7\,ms} for a full verify+draft cycle. Our causal ablation waterfall drops verify
+  from 35.67\,ms (upstream) $\to$ 30.70\,ms (packed + raw CG) $\to$ 27.54\,ms (+ Triton RMSNorm/SwiGLU/QKV-Scatter)
+  $\to$ \textbf{24.06\,ms} (+ device-bounded Triton Causal GQA, \textbf{1.482$\times$} faster, 89.0\% of HBM floor)
+  and full cycle from 42.18\,ms $\to$ \textbf{29.76\,ms} (\textbf{1.417$\times$}, 86.5\% of HBM floor).
+\item \textbf{Exactness and BF16 GEMV-vs-GEMM audit finding:} Across our earlier draft-only ablation
+  (32 prompts, 18,007 tokens), \texttt{r0}, \texttt{r2}, and \texttt{speedrun} matched 100.0\% bit-for-bit;
+  likewise \texttt{r4\_triton\_eager} and \texttt{r5\_triton\_cudagraph} matched \textbf{48/48 requests
+  (23,753/23,753 tokens = 100.0\%)}. Comparing $B=1$ GEMV AR against $B=16$ Tensor Core GEMM verify exhibits
+  known cuBLAS BF16 non-associativity after $\sim$250--500 prefix tokens, reinforcing why exactness audits
+  should pair same-kernel-family paths alongside top-1 single-step logit checks (100.0\% match here).
+\end{itemize}
+
+\subsection{NVIDIA Nsight Systems (\texttt{nsys}) Kernel \& Utilization Proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{rtx_a6000_nsight_profile.pdf}
+\caption{Real NVIDIA Nsight Systems (\texttt{nsys --cuda-graph-trace=node}) SQLite analysis of steady-state
+$B=16$ MATH-500 decoding on RTX~A6000. Left: GPU active utilization jumps from 58.9\% to \textbf{94.3\%} as
+the 41.1\% launch/sync idle gap drops 7.2$\times$ to 5.7\%. Right: GPU kernels/cycle drop 4.9$\times$, CPU
+launch API calls/cycle drop 15.1$\times$, and unfused elementwise/KV-copy kernels drop 13.2$\times$--14.8$\times$.}
+\label{fig:nsight}
+\end{figure*}
+
+Figure~\ref{fig:nsight} presents apples-to-apples NVTX-scoped \texttt{nsys --cuda-graph-trace=node} SQLite
+analyses on MATH-500 steady-state $B=16$ decoding (excluding weight loading and warmup):
+\begin{itemize}
+\item \textbf{GPU active utilization jumps from 58.9\% to 94.3\%} (+35.4\,pp), while the GPU idle/launch-sync
+  gap collapses \textbf{7.2$\times$} from 41.1\% down to 5.7\% (64.40 $\to$ 31.34\,ms/cycle under Nsight, 2.05$\times$).
+\item \textbf{Kernel and CPU launch collapse:} GPU kernels executed per cycle drop \textbf{4.91$\times$}
+  (2,704 $\to$ 551), and CPU launch API calls per cycle drop \textbf{15.1$\times$} (2,704 $\to$ 179, including
+  1 \texttt{cudaGraphLaunch} replacing all 36 target layers at 0.09\,ms CPU dispatch).
+\item \textbf{94.3\% pure Tensor Core GEMM compute:} Unfused elementwise/norm/RoPE GPU time collapses
+  \textbf{15.0$\times$} (340.4\,ms across 107,992 launches $\to$ 22.7\,ms across 7,293 launches), KV-copy time
+  collapses \textbf{14.2$\times$} (41.1\,ms / 8,869 launches $\to$ 2.9\,ms / 673 launches), decode
+  \texttt{cudaMalloc} drops from 35 to \textbf{0}, and all seven custom Triton kernels combined consume only
+  40.9\,ms (2.8\% of GPU time), lifting cuBLAS Tensor Core GEMMs from 77.7\% to \textbf{94.3\%} of active GPU time.
+\end{itemize}
+
+\subsection{Real RTX~A6000 Batched Surface \& Coupled H200 Adaptive Study}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{rtx_a6000_batched_adaptive.pdf}
+\caption{Left: Real measured RTX~A6000 \texttt{Qwen/Qwen3-8B} + \texttt{DFlash-b16} step latency surface
+$T_{\text{verify}}(B,C,L) + T_{\text{draft}}(B,C,L)$ at $L=512$. Right: At $C=16$, narrowing to empirical
+$B^*=8$ increases aggregate throughput by +32\% on MT-Bench, +14\% on HumanEval, and +7\% on MATH-500.}
+\label{fig:batched_a6000}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{adaptive_concurrency_frontier.pdf}
+\caption{Coupled common-random-numbers H200 roofline sweep ($L_{\text{ctx}}=1024$, $C=1\text{--}64$).
+Training-free 2D roofline adaptation tracks the upper Pareto frontier across all four workloads.}
+\label{fig:adaptive}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{vllm_kv_retention_trace.pdf}
+\caption{vLLM~\#65468 batch-size ladder trace ($C: 8 \to 32 \to 256 \to 16$, OOD low-$\tauval$ saturation).
+Tier-edge eviction reclaims 1,024/1,024 (100\%) stranded draft-KV blocks during $K=0$ and cleanly re-enters
+at step~24.}
+\label{fig:kv}
+\end{figure}
+
+Directly measuring real batched \texttt{Qwen/Qwen3-8B} + \texttt{DFlash-b16} step latencies across
+$C \in \{1, 4, 8, 16\}$, $B \in \{1, 2, 4, 8, 12, 16\}$, and $L \in \{512, 2048\}$ on RTX~A6000
+(Figure~\ref{fig:batched_a6000}) confirms our 2D roofline equation on real silicon: at $C=1$, verify latency
+is nearly flat from $B=1$ (29.4\,ms) to $B=16$ (30.8\,ms), favoring $B^*=16$; at $C=16, L=512$, fixed
+$B=16$ hits the compute-bound knee and explodes to 75.94\,ms (vs.\ 51.32\,ms at $B=8$). Narrowing to
+$B^*=8$ increases aggregate throughput by \textbf{+32\% on MT-Bench} (893 $\to$ 1,180\,tok/s), \textbf{+14\%
+on HumanEval} (1,370 $\to$ 1,560\,tok/s), and \textbf{+7\% on MATH-500} (1,597 $\to$ 1,706\,tok/s).
+Moreover, increasing context to $L=2048$ shifts the optimal block size upward on MATH-500 and HumanEval
+($B^*=8 \to 12$) due to heavier KV-cache bandwidth reads, directly validating our 2D KV-vs-compute formulation
+(while MT-Bench still gains \textbf{+20\%} at $B^*=8$).
+
+Extending to H200-scale concurrency ($C=1\text{--}64$, Figure~\ref{fig:adaptive}) via coupled common-random-numbers
+simulations shows \texttt{EntropyRooflineController} maintaining $1.00\times$ parity at $C=1$ while
+outperforming fixed $B=16$ by \textbf{1.46$\times$--1.50$\times$} on MATH-500, \textbf{1.55$\times$--1.71$\times$}
+on HumanEval, \textbf{1.71$\times$--2.18$\times$} on MT-Bench, and \textbf{1.72$\times$--2.23$\times$} on
+mixed-phase workloads at $C=32\text{--}64$. Under the vLLM~\#65468 concurrency ladder (Figure~\ref{fig:kv}),
+tier-edge eviction reclaims 1,024/1,024 (100\%) stranded draft-KV blocks during $K=0$ ($-24.2\%$ peak draft-KV
+footprint; 256 clean evictions, 16 clean re-entries).
+
+\subsection{Cross-Platform Apple Silicon Validation (MPS & MLX Metal)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ablation_ladder_mps.pdf}
+\caption{Measured Apple M1 Pro PyTorch MPS paired ablation ladder (FP32, 16 paired prompts, 100\% SHA-256
+audited greedy exactness): 7.60\,ms $\to$ 6.43\,ms ($1.18\times$, $p=3.05\times 10^{-5}$, 0 KV allocs/crops).}
+\label{fig:mps}
+\end{figure}
+
+To verify portability beyond CUDA, we additionally measured our ablation ladder on Apple M1 Pro MPS
+(PyTorch~2.16.0, FP32, Figure~\ref{fig:mps}), achieving \textbf{1.18$\times$ [1.17, 1.20]} token-exact
+speedup ($7.60 \to 6.43$\,ms/tok, $p=3.05\times 10^{-5}$, 1,083 $\to$ 0 KV allocations) after dispatching
+non-Triton block attention to folded-query-head Metal SDPA, and \textbf{+4.5\% to +5.2\%} 5-layer Metal BF16
+draft speedup in MLX~0.33.0 at exact Qwen3-8B draft dimensions ($H=4096, I=12288$).
+
+% =====================================================================================================
+\section{Conclusion}
+
+\textsc{DFlash Engine} demonstrates that real-hardware Nsight Systems profiling unlocks massive untapped
+efficiency in block-diffusion speculative decoding. By replacing 2,704 eager launches/cycle with seven custom
+Triton kernels and zero-compile-time raw CUDA graph capture (avoiding a $1.47\times$ TorchInductor regression),
+we raise NVIDIA RTX~A6000 GPU active utilization from \textbf{58.9\% to 94.3\%}, achieve \textbf{1.361$\times$}
+average end-to-end speedup over upstream \texttt{z-lab/dflash} across six Qwen3-8B Table~1 benchmarks
+($p=0.0078$ on all six, 48/48 wins, up to \textbf{8.15$\times$} vs.\ AR on MATH-500), and validate
+training-free 2D adaptive block sizing (+32\% at $C=16$) and vLLM~\#65468 tier-edge draft-KV eviction.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}
