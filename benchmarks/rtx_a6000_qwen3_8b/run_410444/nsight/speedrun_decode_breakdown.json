@@ -1,0 +1,201 @@
+{
+  "prefix": "speedrun",
+  "nvtx": {
+    "speedrun.draft_b16": {
+      "calls": 47,
+      "total_ms": 300.664646,
+      "avg_ms": 6.397120127659574
+    },
+    "speedrun.draft_b3": {
+      "calls": 1,
+      "total_ms": 8.636657,
+      "avg_ms": 8.636657
+    },
+    "speedrun.draft_b4": {
+      "calls": 1,
+      "total_ms": 8.176701,
+      "avg_ms": 8.176701
+    },
+    "speedrun.prefill": {
+      "calls": 2,
+      "total_ms": 99.993647,
+      "avg_ms": 49.9968235
+    },
+    "speedrun.verify_b16": {
+      "calls": 47,
+      "total_ms": 2705.956318,
+      "avg_ms": 57.573538680851065
+    },
+    "speedrun.verify_b3": {
+      "calls": 1,
+      "total_ms": 59.401101,
+      "avg_ms": 59.401101
+    },
+    "speedrun.verify_b4": {
+      "calls": 1,
+      "total_ms": 56.73963,
+      "avg_ms": 56.73963
+    }
+  },
+  "decode_window_wall_ms": 3196.366132,
+  "gpu_busy_ms": 1853.740225,
+  "gpu_utilization_pct": 57.99524048392088,
+  "gpu_idle_gap_ms": 1342.625907,
+  "gpu_idle_gap_pct": 42.00475951607912,
+  "total_kernel_launches": 130931,
+  "category_ms": {
+    "gemm": 1450.7110950000003,
+    "attention": 0.222626,
+    "triton_custom": 4.094780999999999,
+    "elementwise_norm_rope": 344.789073,
+    "copy_cat_kv": 17.849137000000002,
+    "other": 36.073513
+  },
+  "category_calls": {
+    "gemm": 15761,
+    "attention": 36,
+    "triton_custom": 490,
+    "elementwise_norm_rope": 109920,
+    "copy_cat_kv": 4240,
+    "other": 484
+  },
+  "top_kernels": [
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+      "calls": 3483,
+      "ms": 692.199276
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+      "calls": 6318,
+      "ms": 641.431949
+    },
+    {
+      "name": "elementwise_kernel",
+      "calls": 43843,
+      "ms": 150.92185
+    },
+    {
+      "name": "vectorized_elementwise_kernel",
+      "calls": 49369,
+      "ms": 109.752419
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x6_tn",
+      "calls": 3528,
+      "ms": 69.604689
+    },
+    {
+      "name": "reduce_kernel",
+      "calls": 8231,
+      "ms": 53.777938
+    },
+    {
+      "name": "Kernel2",
+      "calls": 288,
+      "ms": 35.031974
+    },
+    {
+      "name": "unrolled_elementwise_kernel",
+      "calls": 8280,
+      "ms": 29.984384
+    },
+    {
+      "name": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80",
+      "calls": 1764,
+      "ms": 26.91307
+    },
+    {
+      "name": "CatArrayBatchedCopy",
+      "calls": 3845,
+      "ms": 16.408339
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn",
+      "calls": 114,
+      "ms": 10.468468
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x3_tn",
+      "calls": 236,
+      "ms": 7.243817
+    },
+    {
+      "name": "_triton_dflash_block_attn_kernel",
+      "calls": 245,
+      "ms": 3.393
+    },
+    {
+      "name": "gemv2T_kernel_val",
+      "calls": 1,
+      "ms": 1.757603
+    },
+    {
+      "name": "CatArrayBatchedCopy_vectorized",
+      "calls": 345,
+      "ms": 1.299168
+    }
+  ],
+  "cuda_api_decode": [
+    {
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 130153,
+      "ms": 704.681087
+    },
+    {
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 101,
+      "ms": 86.073349
+    },
+    {
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 7127,
+      "ms": 39.10148
+    },
+    {
+      "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor_v6050",
+      "calls": 6573,
+      "ms": 9.834134
+    },
+    {
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 353,
+      "ms": 3.451245
+    },
+    {
+      "name": "cuLaunchKernelEx",
+      "calls": 490,
+      "ms": 3.014611
+    },
+    {
+      "name": "cuLaunchKernel",
+      "calls": 288,
+      "ms": 1.793556
+    },
+    {
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 3,
+      "ms": 1.778097
+    },
+    {
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 1815,
+      "ms": 1.585422
+    },
+    {
+      "name": "cuKernelGetFunction",
+      "calls": 288,
+      "ms": 1.200412
+    },
+    {
+      "name": "cuModuleLoadData",
+      "calls": 3,
+      "ms": 0.518406
+    },
+    {
+      "name": "cuLibraryGetKernel",
+      "calls": 1,
+      "ms": 0.00203
+    }
+  ]
+}

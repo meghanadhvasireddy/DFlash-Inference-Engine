@@ -1,0 +1,102 @@
+{
+  "host_os": "macOS-27.0.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "torch": "2.16.0",
+  "mps_available": true,
+  "mlx_available": true,
+  "kernel_parity_check": {
+    "max_q_err": 0.0,
+    "max_k_arena_err": 0.0,
+    "max_attn_err": 0.0,
+    "triton_active": 0.0
+  },
+  "ablation_ladder": {
+    "device": "mps",
+    "audit_passed": true,
+    "ladder": [
+      {
+        "variant": "r0_baseline",
+        "median_tpot_ms": 7.602647453154532,
+        "p95_tpot_ms": 7.7951411093977185,
+        "speedup_vs_r0": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "wilcoxon_p": 1.0,
+        "kv_allocs_per_req": 1083,
+        "kv_crops_per_req": 127,
+        "exact_token_match": true
+      },
+      {
+        "variant": "r1_layer_hooks",
+        "median_tpot_ms": 7.626470054674428,
+        "p95_tpot_ms": 7.887043289031226,
+        "speedup_vs_r0": 0.9968763266164935,
+        "ci95_low": 0.9819630861774203,
+        "ci95_high": 1.0102866602019702,
+        "wilcoxon_p": 0.116668701171875,
+        "kv_allocs_per_req": 1083,
+        "kv_crops_per_req": 127,
+        "exact_token_match": true
+      },
+      {
+        "variant": "r2_static_kv",
+        "median_tpot_ms": 7.309221679690836,
+        "p95_tpot_ms": 7.751808101545521,
+        "speedup_vs_r0": 1.0401445990178406,
+        "ci95_low": 1.0294855888312837,
+        "ci95_high": 1.0559370661620802,
+        "wilcoxon_p": 9.1552734375e-05,
+        "kv_allocs_per_req": 0,
+        "kv_crops_per_req": 0,
+        "exact_token_match": true
+      },
+      {
+        "variant": "r3_fused_kv_proj",
+        "median_tpot_ms": 7.121950195255522,
+        "p95_tpot_ms": 8.060195316403451,
+        "speedup_vs_r0": 1.06749517263112,
+        "ci95_low": 1.0576489894131957,
+        "ci95_high": 1.0855409699691247,
+        "wilcoxon_p": 0.005157470703125,
+        "kv_allocs_per_req": 0,
+        "kv_crops_per_req": 0,
+        "exact_token_match": true
+      },
+      {
+        "variant": "r4_zero_sync",
+        "median_tpot_ms": 7.1620553359821315,
+        "p95_tpot_ms": 7.58929525781582,
+        "speedup_vs_r0": 1.061517552783887,
+        "ci95_low": 1.0496093596762428,
+        "ci95_high": 1.0819685907639305,
+        "wilcoxon_p": 3.0517578125e-05,
+        "kv_allocs_per_req": 0,
+        "kv_crops_per_req": 0,
+        "exact_token_match": true
+      },
+      {
+        "variant": "speedrun",
+        "median_tpot_ms": 6.430144859393749,
+        "p95_tpot_ms": 6.54487336723264,
+        "speedup_vs_r0": 1.1823446624297869,
+        "ci95_low": 1.1681376148304428,
+        "ci95_high": 1.2043825541648205,
+        "wilcoxon_p": 3.0517578125e-05,
+        "kv_allocs_per_req": 0,
+        "kv_crops_per_req": 0,
+        "exact_token_match": true
+      }
+    ]
+  },
+  "mlx_metal_summary": {
+    "max_bf16_parity_err": 0.0234375,
+    "peak_memory_gb": 3.473017832,
+    "num_configs": 8
+  },
+  "kv_retention_summary": {
+    "total_evictions": 256,
+    "total_reentries": 16,
+    "k0_peak_blocks_reclaimed": 1024
+  }
+}

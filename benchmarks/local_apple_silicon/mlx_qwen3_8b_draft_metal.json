@@ -1,0 +1,112 @@
+{
+  "hardware": "Apple M1 Pro Metal (MLX 0.33.0, BF16)",
+  "model_dimensions": {
+    "source": "z-lab/Qwen3-8B-DFlash-b16",
+    "num_draft_layers": 5,
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128
+  },
+  "max_bf16_parity_err": 0.0234375,
+  "peak_memory_gb": 3.473017832,
+  "measurements": [
+    {
+      "context_len": 512,
+      "block_size": 2,
+      "upstream_median_ms": 24.859000001015374,
+      "fused_median_ms": 23.718062500847736,
+      "upstream_p95_ms": 25.053800148816663,
+      "fused_p95_ms": 24.108458297268953,
+      "speedup": 1.0481041611272783,
+      "ci95_low": 1.039989126791351,
+      "ci95_high": 1.0558158022343633,
+      "wilcoxon_p": 0.00048828125
+    },
+    {
+      "context_len": 512,
+      "block_size": 4,
+      "upstream_median_ms": 25.03547900050762,
+      "fused_median_ms": 23.79129200198804,
+      "upstream_p95_ms": 25.22726044844603,
+      "fused_p95_ms": 24.13829374818306,
+      "speedup": 1.0522958987858084,
+      "ci95_low": 1.038572895209248,
+      "ci95_high": 1.0569232078480266,
+      "wilcoxon_p": 0.00048828125
+    },
+    {
+      "context_len": 512,
+      "block_size": 8,
+      "upstream_median_ms": 25.223874999937834,
+      "fused_median_ms": 24.136958498274907,
+      "upstream_p95_ms": 25.46043369693507,
+      "fused_p95_ms": 24.399764400732238,
+      "speedup": 1.0450312122689613,
+      "ci95_low": 1.0387196330426838,
+      "ci95_high": 1.051022859906407,
+      "wilcoxon_p": 0.00048828125
+    },
+    {
+      "context_len": 512,
+      "block_size": 12,
+      "upstream_median_ms": 26.335270998970373,
+      "fused_median_ms": 25.671520503237844,
+      "upstream_p95_ms": 26.671810599873425,
+      "fused_p95_ms": 26.138954349517007,
+      "speedup": 1.02585551937404,
+      "ci95_low": 1.0179321310959613,
+      "ci95_high": 1.0351660013747372,
+      "wilcoxon_p": 0.00048828125
+    },
+    {
+      "context_len": 512,
+      "block_size": 16,
+      "upstream_median_ms": 25.726603998919018,
+      "fused_median_ms": 25.554854000802152,
+      "upstream_p95_ms": 26.023108151639462,
+      "fused_p95_ms": 28.51266090037825,
+      "speedup": 1.0067208366015894,
+      "ci95_low": 0.9968355609162287,
+      "ci95_high": 1.016722074669988,
+      "wilcoxon_p": 0.20361328125
+    },
+    {
+      "context_len": 128,
+      "block_size": 16,
+      "upstream_median_ms": 24.987812499603024,
+      "fused_median_ms": 24.406542001088383,
+      "upstream_p95_ms": 25.291698099317728,
+      "fused_p95_ms": 25.019521200010786,
+      "speedup": 1.023816175945315,
+      "ci95_low": 1.0132268499203407,
+      "ci95_high": 1.0331426733581084,
+      "wilcoxon_p": 0.0009765625
+    },
+    {
+      "context_len": 2048,
+      "block_size": 16,
+      "upstream_median_ms": 28.99004199935007,
+      "fused_median_ms": 28.46097949804971,
+      "upstream_p95_ms": 29.261802200926468,
+      "fused_p95_ms": 28.84939969808329,
+      "speedup": 1.0185890475532162,
+      "ci95_low": 1.0051107949605251,
+      "ci95_high": 1.0259248883917877,
+      "wilcoxon_p": 0.00341796875
+    },
+    {
+      "context_len": 4096,
+      "block_size": 16,
+      "upstream_median_ms": 33.007291498506675,
+      "fused_median_ms": 33.11193750050734,
+      "upstream_p95_ms": 33.43594810066861,
+      "fused_p95_ms": 33.51168124791002,
+      "speedup": 0.9968396291519015,
+      "ci95_low": 0.9878855437358615,
+      "ci95_high": 1.0037757874957098,
+      "wilcoxon_p": 0.423828125
+    }
+  ]
+}

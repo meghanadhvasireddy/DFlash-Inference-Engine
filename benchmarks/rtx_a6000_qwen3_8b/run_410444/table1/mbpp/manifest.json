@@ -1,0 +1,20 @@
+{
+  "experiment": "table1_mbpp",
+  "hardware": "NVIDIA RTX A6000 (torch.bfloat16)",
+  "cohort_sha256": "99b132b83a8579b3f6841bebf845d7885e0efabbd9fc12d9a756d1156f85fcea",
+  "variants": [
+    "ar_baseline",
+    "r0_baseline",
+    "r2_static_kv",
+    "speedrun",
+    "speedrun_adaptive"
+  ],
+  "num_requests": 8,
+  "extra_meta": {
+    "model": "Qwen/Qwen3-8B",
+    "draft": "z-lab/Qwen3-8B-DFlash-b16",
+    "max_new_tokens": 512,
+    "fuse_target_mlp": false
+  },
+  "manifest_sha256": "06d62b7fd42e0496ccf146d5854e422cd9d591b2a34eba90fd268f3181f434e8"
+}

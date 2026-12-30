@@ -1,0 +1,11 @@
+Processing [/home/mvasired/dflash_engine/runs/a6000_qwen3_8b/out/nsight/speedrun.sqlite] with [/usr/lib/x86_64-linux-gnu/nsight-systems/target-linux-x64/reports/nvtxsum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+83.4,2705956318,47,57573538.7,57039368.0,55821567,76242299,2854537.6,PushPop,speedrun.verify_b16
+9.3,300664646,47,6397120.1,6318924.0,6236484,8188471,324247.1,PushPop,speedrun.draft_b16
+3.1,99993647,2,49996823.5,49996823.5,49673951,50319696,456610.7,PushPop,speedrun.prefill
+1.8,59401101,1,59401101.0,59401101.0,59401101,59401101,0.0,PushPop,speedrun.verify_b3
+1.7,56739630,1,56739630.0,56739630.0,56739630,56739630,0.0,PushPop,speedrun.verify_b4
+0.3,8636657,1,8636657.0,8636657.0,8636657,8636657,0.0,PushPop,speedrun.draft_b3
+0.3,8176701,1,8176701.0,8176701.0,8176701,8176701,0.0,PushPop,speedrun.draft_b4
+0.1,4297132,51,84257.5,23260.0,18020,2956409,411039.3,PushPop,CCCL:cub::DeviceScan::InclusiveScan
+

@@ -1,0 +1,196 @@
+{
+  "prefix": "r0_baseline",
+  "nvtx": {
+    "r0_baseline.draft_b16": {
+      "calls": 47,
+      "total_ms": 370.266322,
+      "avg_ms": 7.87800685106383
+    },
+    "r0_baseline.draft_b3": {
+      "calls": 1,
+      "total_ms": 9.307993,
+      "avg_ms": 9.307993
+    },
+    "r0_baseline.draft_b4": {
+      "calls": 1,
+      "total_ms": 7.626025,
+      "avg_ms": 7.626025
+    },
+    "r0_baseline.prefill": {
+      "calls": 2,
+      "total_ms": 98.974685,
+      "avg_ms": 49.4873425
+    },
+    "r0_baseline.verify_b16": {
+      "calls": 47,
+      "total_ms": 2658.045039,
+      "avg_ms": 56.55414976595745
+    },
+    "r0_baseline.verify_b3": {
+      "calls": 1,
+      "total_ms": 56.401162,
+      "avg_ms": 56.401162
+    },
+    "r0_baseline.verify_b4": {
+      "calls": 1,
+      "total_ms": 57.359436,
+      "avg_ms": 57.359436
+    }
+  },
+  "decode_window_wall_ms": 3215.69367,
+  "gpu_busy_ms": 1890.126925,
+  "gpu_utilization_pct": 58.77820212271649,
+  "gpu_idle_gap_ms": 1325.566745,
+  "gpu_idle_gap_pct": 41.22179787728351,
+  "total_kernel_launches": 134322,
+  "category_ms": {
+    "gemm": 1468.4421400000003,
+    "attention": 0.81719,
+    "triton_custom": 0.0,
+    "elementwise_norm_rope": 340.430864,
+    "copy_cat_kv": 41.092266,
+    "other": 39.34446500000001
+  },
+  "category_calls": {
+    "gemm": 16841,
+    "attention": 96,
+    "triton_custom": 0,
+    "elementwise_norm_rope": 107992,
+    "copy_cat_kv": 8869,
+    "other": 524
+  },
+  "top_kernels": [
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn",
+      "calls": 3953,
+      "ms": 765.857781
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+      "calls": 6073,
+      "ms": 570.790272
+    },
+    {
+      "name": "elementwise_kernel",
+      "calls": 40003,
+      "ms": 139.500947
+    },
+    {
+      "name": "vectorized_elementwise_kernel",
+      "calls": 50791,
+      "ms": 114.309563
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x6_tn",
+      "calls": 4478,
+      "ms": 89.267025
+    },
+    {
+      "name": "reduce_kernel",
+      "calls": 8476,
+      "ms": 55.165741
+    },
+    {
+      "name": "CatArrayBatchedCopy",
+      "calls": 8180,
+      "ms": 38.855145
+    },
+    {
+      "name": "Kernel2",
+      "calls": 318,
+      "ms": 38.134729
+    },
+    {
+      "name": "unrolled_elementwise_kernel",
+      "calls": 8525,
+      "ms": 31.099604
+    },
+    {
+      "name": "fmha_cutlassF_bf16_aligned_64x128_rf_sm80",
+      "calls": 1764,
+      "ms": 27.169264
+    },
+    {
+      "name": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_32x6_tn",
+      "calls": 109,
+      "ms": 10.316283
+    },
+    {
+      "name": "CatArrayBatchedCopy_vectorized",
+      "calls": 639,
+      "ms": 2.096354
+    },
+    {
+      "name": "gemv2T_kernel_val",
+      "calls": 1,
+      "ms": 1.760933
+    },
+    {
+      "name": "flash_fwd_splitkv_kernel",
+      "calls": 185,
+      "ms": 1.753025
+    },
+    {
+      "name": "flash_fwd_kernel",
+      "calls": 96,
+      "ms": 0.81719
+    }
+  ],
+  "cuda_api_decode": [
+    {
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 134004,
+      "ms": 705.315725
+    },
+    {
+      "name": "cudaStreamSynchronize_v3020",
+      "calls": 101,
+      "ms": 83.792693
+    },
+    {
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 8542,
+      "ms": 45.665113
+    },
+    {
+      "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor_v6050",
+      "calls": 6216,
+      "ms": 9.029696
+    },
+    {
+      "name": "cudaMalloc_v3020",
+      "calls": 35,
+      "ms": 7.007277
+    },
+    {
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 298,
+      "ms": 3.083258
+    },
+    {
+      "name": "cuLaunchKernel",
+      "calls": 318,
+      "ms": 1.927053
+    },
+    {
+      "name": "cudaDeviceSynchronize_v3020",
+      "calls": 3,
+      "ms": 1.798157
+    },
+    {
+      "name": "cudaStreamIsCapturing_v10000",
+      "calls": 1850,
+      "ms": 1.585831
+    },
+    {
+      "name": "cuKernelGetFunction",
+      "calls": 318,
+      "ms": 1.520774
+    },
+    {
+      "name": "cuLibraryGetKernel",
+      "calls": 1,
+      "ms": 0.00218
+    }
+  ]
+}

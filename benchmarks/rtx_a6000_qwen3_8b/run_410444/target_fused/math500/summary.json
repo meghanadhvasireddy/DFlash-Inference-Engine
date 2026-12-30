@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "manifest_sha256": "6a481248e78ee9b0e81135f53bee4f9b5ffcfdf8eced41b86cedbee116423e89",
+  "cohort_sha256": "5e22c2d3e100e14bdaa7e198219f9982ecfdde0cab2d2c9299f478082ef4dc71",
+  "num_requests": 8,
+  "latency": {
+    "speedrun": {
+      "median_tpot_ms": 5.662701519554503,
+      "p95_tpot_ms": 6.227419302469651,
+      "median_decode_s": 2.510981436993461,
+      "mean_tau": 7.543119532610231,
+      "median_throughput_tps": 176.59415679014498
+    }
+  }
+}

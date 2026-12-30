@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "manifest_sha256": "eb196b6813e1038758b28017d02cdc685e0ab85eeb9730eb4ae2ebc49f578dcf",
+  "cohort_sha256": "c1d057ec8130ddea0e5305012c3951fcef4f8d5c11710afbc1a9fa33211bff81",
+  "num_requests": 8,
+  "latency": {
+    "ar_baseline": {
+      "median_tpot_ms": 31.59773983268154,
+      "p95_tpot_ms": 31.797655744860563,
+      "median_decode_s": 8.108387353480794,
+      "mean_tau": 1.0,
+      "median_throughput_tps": 31.64783320880755
+    },
+    "r0_baseline": {
+      "median_tpot_ms": 5.9455868508979215,
+      "p95_tpot_ms": 6.541777847429485,
+      "median_decode_s": 1.4103455120348372,
+      "mean_tau": 6.9716438588108085,
+      "median_throughput_tps": 168.19197584322174
+    },
+    "r4_triton_eager": {
+      "median_tpot_ms": 4.242640154892591,
+      "p95_tpot_ms": 4.99797526725786,
+      "median_decode_s": 1.1839428349630907,
+      "mean_tau": 7.012130902896515,
+      "median_throughput_tps": 235.70228996366922
+    },
+    "r5_triton_cudagraph": {
+      "median_tpot_ms": 4.196120240546598,
+      "p95_tpot_ms": 4.937458392975603,
+      "median_decode_s": 1.1693683610064909,
+      "mean_tau": 7.012130902896515,
+      "median_throughput_tps": 238.31538246619388
+    }
+  }
+}

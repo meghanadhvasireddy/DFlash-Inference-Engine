@@ -1,0 +1,751 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "surface": [
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 1,
+      "verify_ms": 29.44282698445022,
+      "draft_ms": 0.0,
+      "step_ms": 29.44282698445022
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 2,
+      "verify_ms": 29.771544504910707,
+      "draft_ms": 5.964986979961395,
+      "step_ms": 35.7365314848721
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 4,
+      "verify_ms": 29.860377951990813,
+      "draft_ms": 5.965961434412748,
+      "step_ms": 35.82633938640356
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 8,
+      "verify_ms": 29.934098478406668,
+      "draft_ms": 6.016226019710302,
+      "step_ms": 35.95032449811697
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 12,
+      "verify_ms": 30.63835296779871,
+      "draft_ms": 6.063541921321303,
+      "step_ms": 36.70189488912001
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 1,
+      "block_size": 16,
+      "verify_ms": 30.774981947615743,
+      "draft_ms": 6.111950962804258,
+      "step_ms": 36.88693291042
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 1,
+      "verify_ms": 30.882365943398327,
+      "draft_ms": 0.0,
+      "step_ms": 30.882365943398327
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 2,
+      "verify_ms": 31.264182995073497,
+      "draft_ms": 6.002850946970284,
+      "step_ms": 37.26703394204378
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 4,
+      "verify_ms": 32.040002988651395,
+      "draft_ms": 6.082770938519388,
+      "step_ms": 38.12277392717078
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 8,
+      "verify_ms": 32.850877032615244,
+      "draft_ms": 6.3410489819943905,
+      "step_ms": 39.191926014609635
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 12,
+      "verify_ms": 34.80507747735828,
+      "draft_ms": 6.791040999814868,
+      "step_ms": 41.59611847717315
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 4,
+      "block_size": 16,
+      "verify_ms": 34.95094151003286,
+      "draft_ms": 6.681206985376775,
+      "step_ms": 41.63214849540964
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 1,
+      "verify_ms": 33.181104459799826,
+      "draft_ms": 0.0,
+      "step_ms": 33.181104459799826
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 2,
+      "verify_ms": 33.99368352256715,
+      "draft_ms": 6.1281604575924575,
+      "step_ms": 40.12184398015961
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 4,
+      "verify_ms": 35.0010265246965,
+      "draft_ms": 6.334218953270465,
+      "step_ms": 41.335245477966964
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 8,
+      "verify_ms": 36.76228295080364,
+      "draft_ms": 6.615936930757016,
+      "step_ms": 43.37821988156065
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 12,
+      "verify_ms": 39.33063050499186,
+      "draft_ms": 7.014018949121237,
+      "step_ms": 46.344649454113096
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 8,
+      "block_size": 16,
+      "verify_ms": 40.88779352605343,
+      "draft_ms": 7.321157027035952,
+      "step_ms": 48.20895055308938
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 1,
+      "verify_ms": 37.20251546474174,
+      "draft_ms": 0.0,
+      "step_ms": 37.20251546474174
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 2,
+      "verify_ms": 38.30279305111617,
+      "draft_ms": 6.431528483517468,
+      "step_ms": 44.73432153463364
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 4,
+      "verify_ms": 40.226357989013195,
+      "draft_ms": 6.77506101783365,
+      "step_ms": 47.001419006846845
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 8,
+      "verify_ms": 43.97571145091206,
+      "draft_ms": 7.340891461353749,
+      "step_ms": 51.31660291226581
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 12,
+      "verify_ms": 54.774748045019805,
+      "draft_ms": 9.610370034351945,
+      "step_ms": 64.38511807937175
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 512,
+      "concurrency": 16,
+      "block_size": 16,
+      "verify_ms": 64.60666697239503,
+      "draft_ms": 11.32917299401015,
+      "step_ms": 75.93583996640518
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 1,
+      "verify_ms": 34.53736944356933,
+      "draft_ms": 0.0,
+      "step_ms": 34.53736944356933
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 2,
+      "verify_ms": 32.44227450340986,
+      "draft_ms": 6.258709996473044,
+      "step_ms": 38.70098449988291
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 4,
+      "verify_ms": 32.648018503095955,
+      "draft_ms": 6.243224022909999,
+      "step_ms": 38.89124252600595
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 8,
+      "verify_ms": 33.086464973166585,
+      "draft_ms": 6.468122941441834,
+      "step_ms": 39.55458791460842
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 12,
+      "verify_ms": 33.68923597736284,
+      "draft_ms": 6.552257516887039,
+      "step_ms": 40.24149349424988
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 1,
+      "block_size": 16,
+      "verify_ms": 33.84108445607126,
+      "draft_ms": 6.666617002338171,
+      "step_ms": 40.50770145840943
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 1,
+      "verify_ms": 36.301011918112636,
+      "draft_ms": 0.0,
+      "step_ms": 36.301011918112636
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 2,
+      "verify_ms": 36.45748604321852,
+      "draft_ms": 6.250785023439676,
+      "step_ms": 42.7082710666582
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 4,
+      "verify_ms": 37.26008493686095,
+      "draft_ms": 6.334304052870721,
+      "step_ms": 43.59438898973167
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 8,
+      "verify_ms": 38.155283487867564,
+      "draft_ms": 6.5775474649854,
+      "step_ms": 44.732830952852964
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 12,
+      "verify_ms": 40.359203005209565,
+      "draft_ms": 6.921464984770864,
+      "step_ms": 47.28066798998043
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 4,
+      "block_size": 16,
+      "verify_ms": 40.24719353765249,
+      "draft_ms": 6.991614529397339,
+      "step_ms": 47.23880806704983
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 1,
+      "verify_ms": 43.525310000404716,
+      "draft_ms": 0.0,
+      "step_ms": 43.525310000404716
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 2,
+      "verify_ms": 44.542886957060546,
+      "draft_ms": 6.529192556627095,
+      "step_ms": 51.07207951368764
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 4,
+      "verify_ms": 45.557815581560135,
+      "draft_ms": 6.632846954744309,
+      "step_ms": 52.190662536304444
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 8,
+      "verify_ms": 47.60449001332745,
+      "draft_ms": 6.918084982316941,
+      "step_ms": 54.52257499564439
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 12,
+      "verify_ms": 50.720267463475466,
+      "draft_ms": 7.436066516675055,
+      "step_ms": 58.15633398015052
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 8,
+      "block_size": 16,
+      "verify_ms": 52.1064274944365,
+      "draft_ms": 7.698769506532699,
+      "step_ms": 59.8051970009692
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 1,
+      "verify_ms": 56.03783403057605,
+      "draft_ms": 0.0,
+      "step_ms": 56.03783403057605
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 2,
+      "verify_ms": 56.88636802369729,
+      "draft_ms": 7.113658473826945,
+      "step_ms": 64.00002649752423
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 4,
+      "verify_ms": 59.03591203968972,
+      "draft_ms": 7.477420498616993,
+      "step_ms": 66.51333253830671
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 8,
+      "verify_ms": 63.52530443109572,
+      "draft_ms": 8.045431517530233,
+      "step_ms": 71.57073594862595
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 12,
+      "verify_ms": 74.03044949751347,
+      "draft_ms": 10.266140510793775,
+      "step_ms": 84.29659000830725
+    },
+    {
+      "gpu": "NVIDIA RTX A6000",
+      "context_len": 2048,
+      "concurrency": 16,
+      "block_size": 16,
+      "verify_ms": 84.37346399296075,
+      "draft_ms": 11.902618454769254,
+      "step_ms": 96.27608244773
+    }
+  ],
+  "empirical_adaptive_gains": [
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 512,
+      "concurrency": 1,
+      "ar_tps": 33.96412988902644,
+      "fixed16_tps": 205.49282498770825,
+      "fixed16_speedup": 6.050289692659003,
+      "optimal_b": 16,
+      "optimal_tps": 205.49282498770825,
+      "optimal_speedup": 6.050289692659003,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 512,
+      "concurrency": 4,
+      "ar_tps": 129.52375499115777,
+      "fixed16_tps": 728.283340911896,
+      "fixed16_speedup": 5.622778161130473,
+      "optimal_b": 16,
+      "optimal_tps": 728.283340911896,
+      "optimal_speedup": 5.622778161130473,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 512,
+      "concurrency": 8,
+      "ar_tps": 241.10107635785016,
+      "fixed16_tps": 1257.8577151223258,
+      "fixed16_speedup": 5.217138530129877,
+      "optimal_b": 16,
+      "optimal_tps": 1257.8577151223258,
+      "optimal_speedup": 5.217138530129877,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 512,
+      "concurrency": 16,
+      "ar_tps": 430.07844496869626,
+      "fixed16_tps": 1597.1378052308887,
+      "fixed16_speedup": 3.7135964936516133,
+      "optimal_b": 8,
+      "optimal_tps": 1705.7446655185965,
+      "optimal_speedup": 3.9661245186160192,
+      "gain_vs_fixed16": 1.0680009326258526
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 2048,
+      "concurrency": 1,
+      "ar_tps": 28.95414491928523,
+      "fixed16_tps": 187.12491146101945,
+      "fixed16_speedup": 6.462802199224431,
+      "optimal_b": 16,
+      "optimal_tps": 187.12491146101945,
+      "optimal_speedup": 6.462802199224431,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 2048,
+      "concurrency": 4,
+      "ar_tps": 110.1897657570304,
+      "fixed16_tps": 641.8451573236455,
+      "fixed16_speedup": 5.824907176397133,
+      "optimal_b": 16,
+      "optimal_tps": 641.8451573236455,
+      "optimal_speedup": 5.824907176397133,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 2048,
+      "concurrency": 8,
+      "ar_tps": 183.80110331036386,
+      "fixed16_tps": 1013.9587098119827,
+      "fixed16_speedup": 5.516608396522119,
+      "optimal_b": 16,
+      "optimal_tps": 1013.9587098119827,
+      "optimal_speedup": 5.516608396522119,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "math500",
+      "tau_b16": 7.58,
+      "context_len": 2048,
+      "concurrency": 16,
+      "ar_tps": 285.5213852710632,
+      "fixed16_tps": 1259.7105916534715,
+      "fixed16_speedup": 4.411965816352249,
+      "optimal_b": 12,
+      "optimal_tps": 1285.3751628461748,
+      "optimal_speedup": 4.5018525026624125,
+      "gain_vs_fixed16": 1.020373386841986
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 512,
+      "concurrency": 1,
+      "ar_tps": 33.96412988902644,
+      "fixed16_tps": 176.2141630809126,
+      "fixed16_speedup": 5.188243115801006,
+      "optimal_b": 16,
+      "optimal_tps": 176.2141630809126,
+      "optimal_speedup": 5.188243115801006,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 512,
+      "concurrency": 4,
+      "ar_tps": 129.52375499115777,
+      "fixed16_tps": 624.5173738413354,
+      "fixed16_speedup": 4.821643519244554,
+      "optimal_b": 16,
+      "optimal_tps": 624.5173738413354,
+      "optimal_speedup": 4.821643519244554,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 512,
+      "concurrency": 8,
+      "ar_tps": 241.10107635785016,
+      "fixed16_tps": 1078.6378773001343,
+      "fixed16_speedup": 4.473799510124063,
+      "optimal_b": 16,
+      "optimal_tps": 1078.6378773001343,
+      "optimal_speedup": 4.473799510124063,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 512,
+      "concurrency": 16,
+      "ar_tps": 430.07844496869626,
+      "fixed16_tps": 1369.577267189164,
+      "fixed16_speedup": 3.184482466422725,
+      "optimal_b": 8,
+      "optimal_tps": 1560.211872315207,
+      "optimal_speedup": 3.6277378942550094,
+      "gain_vs_fixed16": 1.139192296552417
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 2048,
+      "concurrency": 1,
+      "ar_tps": 28.95414491928523,
+      "fixed16_tps": 160.46331382453764,
+      "fixed16_speedup": 5.541980751697463,
+      "optimal_b": 16,
+      "optimal_tps": 160.46331382453764,
+      "optimal_speedup": 5.541980751697463,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 2048,
+      "concurrency": 4,
+      "ar_tps": 110.1897657570304,
+      "fixed16_tps": 550.3949212440298,
+      "fixed16_speedup": 4.9949731489370475,
+      "optimal_b": 16,
+      "optimal_tps": 550.3949212440298,
+      "optimal_speedup": 4.9949731489370475,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 2048,
+      "concurrency": 8,
+      "ar_tps": 183.80110331036386,
+      "fixed16_tps": 869.4896547303197,
+      "fixed16_speedup": 4.730600845535253,
+      "optimal_b": 16,
+      "optimal_tps": 869.4896547303197,
+      "optimal_speedup": 4.730600845535253,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "humaneval",
+      "tau_b16": 6.5,
+      "context_len": 2048,
+      "concurrency": 16,
+      "ar_tps": 285.5213852710632,
+      "fixed16_tps": 1080.2267555845592,
+      "fixed16_speedup": 3.783347977802198,
+      "optimal_b": 12,
+      "optimal_tps": 1133.3695138243638,
+      "optimal_speedup": 3.969473294437773,
+      "gain_vs_fixed16": 1.0491959285076646
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 512,
+      "concurrency": 1,
+      "ar_tps": 33.96412988902644,
+      "fixed16_tps": 114.94585327668263,
+      "fixed16_speedup": 3.3843308706053676,
+      "optimal_b": 16,
+      "optimal_tps": 114.94585327668263,
+      "optimal_speedup": 3.3843308706053676,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 512,
+      "concurrency": 4,
+      "ar_tps": 129.52375499115777,
+      "fixed16_tps": 407.3774841205205,
+      "fixed16_speedup": 3.1451951354277137,
+      "optimal_b": 16,
+      "optimal_tps": 407.3774841205205,
+      "optimal_speedup": 3.1451951354277137,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 512,
+      "concurrency": 8,
+      "ar_tps": 241.10107635785016,
+      "fixed16_tps": 703.6037797136839,
+      "fixed16_speedup": 2.9182938141237162,
+      "optimal_b": 12,
+      "optimal_tps": 711.6265190323656,
+      "optimal_speedup": 2.9515692330470817,
+      "gain_vs_fixed16": 1.0114023539241737
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 512,
+      "concurrency": 16,
+      "ar_tps": 430.07844496869626,
+      "fixed16_tps": 893.3857804217441,
+      "fixed16_speedup": 2.077262394507519,
+      "optimal_b": 8,
+      "optimal_tps": 1179.826566165523,
+      "optimal_speedup": 2.7432822545928754,
+      "gain_vs_fixed16": 1.3206238469662654
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 2048,
+      "concurrency": 1,
+      "ar_tps": 28.95414491928523,
+      "fixed16_tps": 104.67145321739171,
+      "fixed16_speedup": 3.6150766499643416,
+      "optimal_b": 16,
+      "optimal_tps": 104.67145321739171,
+      "optimal_speedup": 3.6150766499643416,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 2048,
+      "concurrency": 4,
+      "ar_tps": 110.1897657570304,
+      "fixed16_tps": 359.02683845280774,
+      "fixed16_speedup": 3.2582593853994184,
+      "optimal_b": 16,
+      "optimal_tps": 359.02683845280774,
+      "optimal_speedup": 3.2582593853994184,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 2048,
+      "concurrency": 8,
+      "ar_tps": 183.80110331036386,
+      "fixed16_tps": 567.1747862419728,
+      "fixed16_speedup": 3.0858072994493932,
+      "optimal_b": 16,
+      "optimal_tps": 567.1747862419728,
+      "optimal_speedup": 3.0858072994493932,
+      "gain_vs_fixed16": 1.0
+    },
+    {
+      "task": "mt-bench",
+      "tau_b16": 4.24,
+      "context_len": 2048,
+      "concurrency": 16,
+      "ar_tps": 285.5213852710632,
+      "fixed16_tps": 704.6402172335908,
+      "fixed16_speedup": 2.467906971537813,
+      "optimal_b": 8,
+      "optimal_tps": 845.9419984826999,
+      "optimal_speedup": 2.9627973319042096,
+      "gain_vs_fixed16": 1.2005303952190782
+    }
+  ]
+}

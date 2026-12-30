@@ -1,0 +1,20 @@
+{
+  "experiment": "pytorch_mps_ablation_ladder",
+  "hardware": "arm64 / PyTorch 2.16.0 (mps)",
+  "cohort_sha256": "b5382eeb5d886da1fd4e660320854351a93c109bfeb23622f334fa45b6c00c94",
+  "variants": [
+    "r0_baseline",
+    "r1_layer_hooks",
+    "r2_static_kv",
+    "r3_fused_kv_proj",
+    "r4_zero_sync",
+    "speedrun"
+  ],
+  "num_requests": 16,
+  "extra_meta": {
+    "prompt_len": 48,
+    "max_new_tokens": 64,
+    "block_size": 16
+  },
+  "manifest_sha256": "22c6efccc1824e20d97a3ee7299959af506678db482ddfd0b7001da9eda92e27"
+}

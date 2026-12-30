@@ -1,0 +1,18 @@
+{
+  "experiment": "triton_cudagraph_mt-bench",
+  "hardware": "NVIDIA RTX A6000 (BF16)",
+  "cohort_sha256": "8b63f188eaef71d20b1445696cfd7c6c84739f575442b918ab36da4da1109af9",
+  "variants": [
+    "ar_baseline",
+    "r0_baseline",
+    "r4_triton_eager",
+    "r5_triton_cudagraph"
+  ],
+  "num_requests": 8,
+  "extra_meta": {
+    "capture_wall_s": 0.0883996479678899,
+    "use_triton_attn": true,
+    "max_new_tokens": 512
+  },
+  "manifest_sha256": "34ef0038a41b22b901e4e2dea30f6eeaef85875e40a1b827d7c5f3c15b79b000"
+}

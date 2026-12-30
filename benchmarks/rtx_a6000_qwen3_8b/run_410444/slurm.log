@@ -1,0 +1,272 @@
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+START 2026-12-29T18:41:31Z
+=== PHASE 1: REAL QWEN3-8B TABLE 1 (6 BENCHMARKS, SINGLE MODEL LOAD) ===
+Loading target=Qwen/Qwen3-8B and draft=z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (torch.bfloat16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<01:49,  3.64it/s]
+Loading weights:   5%|▌         | 21/399 [00:00<00:05, 69.64it/s]
+Loading weights:  10%|▉         | 38/399 [00:00<00:03, 101.24it/s]
+Loading weights:  14%|█▍        | 55/399 [00:00<00:02, 121.13it/s]
+Loading weights:  18%|█▊        | 70/399 [00:00<00:02, 129.52it/s]
+Loading weights:  21%|██▏       | 85/399 [00:00<00:02, 127.13it/s]
+Loading weights:  26%|██▌       | 103/399 [00:00<00:02, 137.36it/s]
+Loading weights:  30%|██▉       | 118/399 [00:01<00:02, 133.11it/s]
+Loading weights:  34%|███▍      | 136/399 [00:01<00:01, 131.99it/s]
+Loading weights:  38%|███▊      | 152/399 [00:01<00:01, 138.96it/s]
+Loading weights:  42%|████▏     | 169/399 [00:01<00:01, 141.39it/s]
+Loading weights:  46%|████▌     | 184/399 [00:01<00:01, 135.50it/s]
+Loading weights:  51%|█████     | 202/399 [00:01<00:01, 140.53it/s]
+Loading weights:  54%|█████▍    | 217/399 [00:01<00:01, 135.03it/s]
+Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 140.60it/s]
+Loading weights:  63%|██████▎   | 250/399 [00:02<00:01, 134.88it/s]
+Loading weights:  67%|██████▋   | 268/399 [00:02<00:00, 140.19it/s]
+Loading weights:  71%|███████   | 283/399 [00:02<00:00, 137.65it/s]
+Loading weights:  75%|███████▌  | 301/399 [00:02<00:00, 142.04it/s]
+Loading weights:  79%|███████▉  | 316/399 [00:02<00:00, 136.25it/s]
+Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 141.74it/s]
+Loading weights:  87%|████████▋ | 349/399 [00:02<00:00, 136.28it/s]
+Loading weights:  92%|█████████▏| 367/399 [00:02<00:00, 142.18it/s]
+Loading weights:  96%|█████████▌| 382/399 [00:02<00:00, 137.53it/s]
+Loading weights: 100%|██████████| 399/399 [00:03<00:00, 131.32it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 6738.77it/s]
+Loaded! VRAM=20.58 GB | fused_draft: 5 attn + 5 MLPs | target MLPs fused: 0
+Static KV arenas allocated! Total VRAM=21.09 GB
+Warmup complete.
+
+=== BENCHMARKING DATASET: math500 ===
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [math500 1/8] ar_baseline=32.56ms(tau=1.00) | r0_baseline=4.59ms(tau=9.12) | r2_static_kv=4.59ms(tau=9.12) | speedrun=5.91ms(tau=9.12) | speedrun_adaptive=4.53ms(tau=9.12)
+  [math500 2/8] ar_baseline=32.74ms(tau=1.00) | r0_baseline=4.59ms(tau=9.11) | r2_static_kv=4.60ms(tau=9.11) | speedrun=4.53ms(tau=9.11) | speedrun_adaptive=4.53ms(tau=9.11)
+  [math500 3/8] ar_baseline=32.76ms(tau=1.00) | r0_baseline=4.84ms(tau=8.63) | r2_static_kv=4.89ms(tau=8.63) | speedrun=4.77ms(tau=8.63) | speedrun_adaptive=4.77ms(tau=8.63)
+  [math500 4/8] ar_baseline=32.78ms(tau=1.00) | r0_baseline=6.84ms(tau=6.08) | r2_static_kv=6.92ms(tau=6.08) | speedrun=6.82ms(tau=6.08) | speedrun_adaptive=7.69ms(tau=6.08)
+  [math500 5/8] ar_baseline=32.58ms(tau=1.00) | r0_baseline=6.60ms(tau=6.24) | r2_static_kv=6.70ms(tau=6.24) | speedrun=6.59ms(tau=6.24) | speedrun_adaptive=6.59ms(tau=6.24)
+  [math500 6/8] ar_baseline=32.78ms(tau=1.00) | r0_baseline=5.17ms(tau=8.10) | r2_static_kv=5.14ms(tau=8.10) | speedrun=5.19ms(tau=7.90) | speedrun_adaptive=5.20ms(tau=7.90)
+  [math500 7/8] ar_baseline=32.79ms(tau=1.00) | r0_baseline=6.45ms(tau=6.47) | r2_static_kv=6.44ms(tau=6.47) | speedrun=6.86ms(tau=6.47) | speedrun_adaptive=6.46ms(tau=6.47)
+  [math500 8/8] ar_baseline=32.87ms(tau=1.00) | r0_baseline=6.05ms(tau=6.91) | r2_static_kv=6.07ms(tau=6.91) | speedrun=6.03ms(tau=6.81) | speedrun_adaptive=6.80ms(tau=6.81)
+>>> SUMMARY math500: AR=30.5 tok/s | r0=5.84x (tau=7.58) | speedrun=5.49x (vs_r0=0.939x) | exact_all=False
+
+=== BENCHMARKING DATASET: gsm8k ===
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Tue Dec 29 09:45:52 2026).
+  [gsm8k 1/8] ar_baseline=33.17ms(tau=1.00) | r0_baseline=6.75ms(tau=6.40) | r2_static_kv=6.72ms(tau=6.40) | speedrun=6.62ms(tau=6.40) | speedrun_adaptive=6.67ms(tau=6.40)
+  [gsm8k 2/8] ar_baseline=32.41ms(tau=1.00) | r0_baseline=6.95ms(tau=6.00) | r2_static_kv=7.01ms(tau=6.00) | speedrun=7.11ms(tau=6.00) | speedrun_adaptive=7.09ms(tau=6.00)
+  [gsm8k 3/8] ar_baseline=32.96ms(tau=1.00) | r0_baseline=5.77ms(tau=7.21) | r2_static_kv=5.79ms(tau=7.21) | speedrun=5.86ms(tau=7.21) | speedrun_adaptive=5.72ms(tau=7.21)
+  [gsm8k 4/8] ar_baseline=32.49ms(tau=1.00) | r0_baseline=6.00ms(tau=6.97) | r2_static_kv=5.99ms(tau=6.97) | speedrun=5.68ms(tau=7.19) | speedrun_adaptive=5.71ms(tau=7.19)
+  [gsm8k 5/8] ar_baseline=32.84ms(tau=1.00) | r0_baseline=5.18ms(tau=8.02) | r2_static_kv=5.23ms(tau=8.02) | speedrun=5.19ms(tau=8.02) | speedrun_adaptive=5.17ms(tau=8.02)
+  [gsm8k 6/8] ar_baseline=32.93ms(tau=1.00) | r0_baseline=5.20ms(tau=8.14) | r2_static_kv=5.26ms(tau=8.14) | speedrun=5.12ms(tau=8.14) | speedrun_adaptive=5.10ms(tau=8.14)
+  [gsm8k 7/8] ar_baseline=34.94ms(tau=1.00) | r0_baseline=7.08ms(tau=6.49) | r2_static_kv=7.05ms(tau=6.49) | speedrun=6.75ms(tau=6.67) | speedrun_adaptive=6.80ms(tau=6.67)
+  [gsm8k 8/8] ar_baseline=34.99ms(tau=1.00) | r0_baseline=7.02ms(tau=6.55) | r2_static_kv=6.96ms(tau=6.55) | speedrun=6.86ms(tau=6.55) | speedrun_adaptive=6.90ms(tau=6.55)
+>>> SUMMARY gsm8k: AR=30.4 tok/s | r0=5.17x (tau=6.97) | speedrun=5.28x (vs_r0=1.022x) | exact_all=False
+
+=== BENCHMARKING DATASET: aime25 ===
+Using the latest cached version of the dataset since math-ai/aime25 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/math-ai___aime25/default/0.0.0/563bb8404243c5f09de6ec262f2db674fe5bce9b (last modified on Tue Dec 29 09:45:53 2026).
+  [aime25 1/8] ar_baseline=32.94ms(tau=1.00) | r0_baseline=6.69ms(tau=6.16) | r2_static_kv=6.96ms(tau=6.16) | speedrun=8.23ms(tau=6.08) | speedrun_adaptive=6.92ms(tau=6.08)
+  [aime25 2/8] ar_baseline=33.32ms(tau=1.00) | r0_baseline=5.58ms(tau=7.63) | r2_static_kv=5.61ms(tau=7.63) | speedrun=5.45ms(tau=7.63) | speedrun_adaptive=7.02ms(tau=7.63)
+  [aime25 3/8] ar_baseline=33.57ms(tau=1.00) | r0_baseline=7.21ms(tau=5.87) | r2_static_kv=7.27ms(tau=5.87) | speedrun=7.30ms(tau=5.81) | speedrun_adaptive=7.29ms(tau=5.81)
+  [aime25 4/8] ar_baseline=33.41ms(tau=1.00) | r0_baseline=5.41ms(tau=7.86) | r2_static_kv=5.48ms(tau=7.86) | speedrun=5.47ms(tau=7.74) | speedrun_adaptive=5.45ms(tau=7.74)
+  [aime25 5/8] ar_baseline=33.46ms(tau=1.00) | r0_baseline=9.55ms(tau=4.44) | r2_static_kv=9.67ms(tau=4.44) | speedrun=9.42ms(tau=4.48) | speedrun_adaptive=9.48ms(tau=4.48)
+  [aime25 6/8] ar_baseline=33.18ms(tau=1.00) | r0_baseline=7.84ms(tau=5.38) | r2_static_kv=7.92ms(tau=5.38) | speedrun=8.04ms(tau=5.27) | speedrun_adaptive=8.08ms(tau=5.27)
+  [aime25 7/8] ar_baseline=33.21ms(tau=1.00) | r0_baseline=5.97ms(tau=7.10) | r2_static_kv=6.01ms(tau=7.10) | speedrun=6.46ms(tau=7.00) | speedrun_adaptive=6.04ms(tau=7.00)
+  [aime25 8/8] ar_baseline=33.31ms(tau=1.00) | r0_baseline=10.10ms(tau=4.22) | r2_static_kv=10.08ms(tau=4.22) | speedrun=9.89ms(tau=4.26) | speedrun_adaptive=10.79ms(tau=4.26)
+>>> SUMMARY aime25: AR=30.0 tok/s | r0=4.79x (tau=6.08) | speedrun=4.34x (vs_r0=0.906x) | exact_all=False
+
+=== BENCHMARKING DATASET: humaneval ===
+Using the latest cached version of the dataset since openai/openai_humaneval couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'openai_humaneval' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/openai___openai_humaneval/openai_humaneval/0.0.0/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544 (last modified on Tue Dec 29 09:45:54 2026).
+  [humaneval 1/8] ar_baseline=33.14ms(tau=1.00) | r0_baseline=7.57ms(tau=5.62) | r2_static_kv=7.58ms(tau=5.62) | speedrun=7.63ms(tau=5.52) | speedrun_adaptive=7.65ms(tau=5.52)
+  [humaneval 2/8] ar_baseline=33.50ms(tau=1.00) | r0_baseline=7.27ms(tau=5.82) | r2_static_kv=7.35ms(tau=5.82) | speedrun=7.31ms(tau=5.74) | speedrun_adaptive=7.34ms(tau=5.74)
+  [humaneval 3/8] ar_baseline=33.43ms(tau=1.00) | r0_baseline=4.14ms(tau=10.22) | r2_static_kv=4.24ms(tau=10.22) | speedrun=4.13ms(tau=10.22) | speedrun_adaptive=4.12ms(tau=10.22)
+  [humaneval 4/8] ar_baseline=33.40ms(tau=1.00) | r0_baseline=7.39ms(tau=5.80) | r2_static_kv=7.35ms(tau=5.80) | speedrun=7.23ms(tau=5.80) | speedrun_adaptive=7.25ms(tau=5.80)
+  [humaneval 5/8] ar_baseline=33.52ms(tau=1.00) | r0_baseline=6.90ms(tau=6.16) | r2_static_kv=6.95ms(tau=6.16) | speedrun=6.84ms(tau=6.16) | speedrun_adaptive=6.91ms(tau=6.16)
+  [humaneval 6/8] ar_baseline=32.45ms(tau=1.00) | r0_baseline=8.29ms(tau=5.11) | r2_static_kv=8.42ms(tau=5.11) | speedrun=8.28ms(tau=5.11) | speedrun_adaptive=9.05ms(tau=5.11)
+  [humaneval 7/8] ar_baseline=32.49ms(tau=1.00) | r0_baseline=4.64ms(tau=8.81) | r2_static_kv=4.69ms(tau=8.81) | speedrun=4.61ms(tau=8.81) | speedrun_adaptive=4.63ms(tau=8.81)
+  [humaneval 8/8] ar_baseline=32.32ms(tau=1.00) | r0_baseline=6.20ms(tau=6.62) | r2_static_kv=6.29ms(tau=6.62) | speedrun=6.13ms(tau=6.62) | speedrun_adaptive=6.19ms(tau=6.62)
+>>> SUMMARY humaneval: AR=30.1 tok/s | r0=4.70x (tau=6.77) | speedrun=4.73x (vs_r0=1.007x) | exact_all=False
+
+=== BENCHMARKING DATASET: mbpp ===
+Using the latest cached version of the dataset since google-research-datasets/mbpp couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'sanitized' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/google-research-datasets___mbpp/sanitized/0.0.0/4bb6404fdc6cacfda99d4ac4205087b89d32030c (last modified on Tue Dec 29 09:45:56 2026).
+  [mbpp 1/8] ar_baseline=32.00ms(tau=1.00) | r0_baseline=6.66ms(tau=6.19) | r2_static_kv=6.83ms(tau=6.19) | speedrun=6.59ms(tau=6.19) | speedrun_adaptive=6.56ms(tau=6.19)
+  [mbpp 2/8] ar_baseline=32.38ms(tau=1.00) | r0_baseline=6.31ms(tau=6.48) | r2_static_kv=6.35ms(tau=6.48) | speedrun=6.28ms(tau=6.48) | speedrun_adaptive=6.25ms(tau=6.48)
+  [mbpp 3/8] ar_baseline=31.92ms(tau=1.00) | r0_baseline=9.42ms(tau=4.42) | r2_static_kv=9.21ms(tau=4.42) | speedrun=9.11ms(tau=4.42) | speedrun_adaptive=9.03ms(tau=4.42)
+  [mbpp 4/8] ar_baseline=33.01ms(tau=1.00) | r0_baseline=8.77ms(tau=4.72) | r2_static_kv=8.78ms(tau=4.72) | speedrun=8.70ms(tau=4.67) | speedrun_adaptive=8.64ms(tau=4.67)
+  [mbpp 5/8] ar_baseline=32.41ms(tau=1.00) | r0_baseline=7.70ms(tau=5.38) | r2_static_kv=7.77ms(tau=5.38) | speedrun=7.61ms(tau=5.38) | speedrun_adaptive=7.65ms(tau=5.38)
+  [mbpp 6/8] ar_baseline=32.42ms(tau=1.00) | r0_baseline=6.62ms(tau=6.29) | r2_static_kv=6.66ms(tau=6.29) | speedrun=6.46ms(tau=6.29) | speedrun_adaptive=6.54ms(tau=6.29)
+  [mbpp 7/8] ar_baseline=32.43ms(tau=1.00) | r0_baseline=7.11ms(tau=5.85) | r2_static_kv=7.18ms(tau=5.85) | speedrun=7.24ms(tau=5.66) | speedrun_adaptive=7.31ms(tau=5.66)
+  [mbpp 8/8] ar_baseline=32.74ms(tau=1.00) | r0_baseline=8.39ms(tau=4.96) | r2_static_kv=8.43ms(tau=4.96) | speedrun=8.48ms(tau=4.87) | speedrun_adaptive=9.26ms(tau=4.87)
+>>> SUMMARY mbpp: AR=30.9 tok/s | r0=4.38x (tau=5.54) | speedrun=4.37x (vs_r0=0.998x) | exact_all=False
+
+=== BENCHMARKING DATASET: mt-bench ===
+Using the latest cached version of the dataset since HuggingFaceH4/mt_bench_prompts couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___mt_bench_prompts/default/0.0.0/e3a795c5e9a82ee40611c416b8a7786c73198991 (last modified on Tue Dec 29 09:45:57 2026).
+  [mt-bench 1/8] ar_baseline=32.73ms(tau=1.00) | r0_baseline=6.30ms(tau=6.63) | r2_static_kv=6.31ms(tau=6.63) | speedrun=6.15ms(tau=6.72) | speedrun_adaptive=6.15ms(tau=6.72)
+  [mt-bench 2/8] ar_baseline=32.59ms(tau=1.00) | r0_baseline=13.10ms(tau=3.19) | r2_static_kv=13.08ms(tau=3.19) | speedrun=12.89ms(tau=3.19) | speedrun_adaptive=12.96ms(tau=3.19)
+  [mt-bench 3/8] ar_baseline=32.54ms(tau=1.00) | r0_baseline=12.21ms(tau=3.43) | r2_static_kv=12.16ms(tau=3.43) | speedrun=12.00ms(tau=3.43) | speedrun_adaptive=12.04ms(tau=3.43)
+  [mt-bench 4/8] ar_baseline=29.28ms(tau=1.00) | r0_baseline=16.68ms(tau=2.25) | r2_static_kv=16.66ms(tau=2.25) | speedrun=16.41ms(tau=2.25) | speedrun_adaptive=16.54ms(tau=2.25)
+  [mt-bench 5/8] ar_baseline=32.78ms(tau=1.00) | r0_baseline=3.62ms(tau=11.56) | r2_static_kv=3.62ms(tau=11.56) | speedrun=3.57ms(tau=11.56) | speedrun_adaptive=3.57ms(tau=11.56)
+  [mt-bench 6/8] ar_baseline=30.38ms(tau=1.00) | r0_baseline=16.86ms(tau=2.33) | r2_static_kv=16.80ms(tau=2.33) | speedrun=16.93ms(tau=2.33) | speedrun_adaptive=16.57ms(tau=2.33)
+  [mt-bench 7/8] ar_baseline=32.72ms(tau=1.00) | r0_baseline=16.75ms(tau=2.48) | r2_static_kv=16.37ms(tau=2.48) | speedrun=16.04ms(tau=2.48) | speedrun_adaptive=16.17ms(tau=2.48)
+  [mt-bench 8/8] ar_baseline=32.77ms(tau=1.00) | r0_baseline=7.84ms(tau=5.32) | r2_static_kv=7.88ms(tau=5.32) | speedrun=7.53ms(tau=5.46) | speedrun_adaptive=7.56ms(tau=5.46)
+>>> SUMMARY mt-bench: AR=30.6 tok/s | r0=2.58x (tau=4.65) | speedrun=2.62x (vs_r0=1.017x) | exact_all=False
+=== PHASE 2: TARGET-MLP-FUSED SPEEDRUN (MATH-500 & MT-BENCH) ===
+Loading target=Qwen/Qwen3-8B and draft=z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (torch.bfloat16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:43,  9.15it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:52,  7.56it/s]
+Loading weights:   6%|▌         | 24/399 [00:00<00:04, 89.66it/s]
+Loading weights:  12%|█▏        | 48/399 [00:00<00:02, 135.23it/s]
+Loading weights:  16%|█▌        | 63/399 [00:00<00:02, 139.54it/s]
+Loading weights:  21%|██        | 82/399 [00:00<00:02, 149.71it/s]
+Loading weights:  25%|██▍       | 98/399 [00:00<00:01, 152.39it/s]
+Loading weights:  29%|██▉       | 115/399 [00:00<00:01, 150.43it/s]
+Loading weights:  33%|███▎      | 131/399 [00:01<00:01, 151.83it/s]
+Loading weights:  37%|███▋      | 148/399 [00:01<00:01, 149.30it/s]
+Loading weights:  41%|████      | 164/399 [00:01<00:01, 150.36it/s]
+Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 147.35it/s]
+Loading weights:  49%|████▉     | 196/399 [00:01<00:01, 147.93it/s]
+Loading weights:  54%|█████▎    | 214/399 [00:01<00:01, 151.74it/s]
+Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 159.75it/s]
+Loading weights:  63%|██████▎   | 251/399 [00:01<00:00, 152.70it/s]
+Loading weights:  67%|██████▋   | 269/399 [00:01<00:00, 153.42it/s]
+Loading weights:  73%|███████▎  | 291/399 [00:02<00:00, 170.79it/s]
+Loading weights:  78%|███████▊  | 313/399 [00:02<00:00, 181.03it/s]
+Loading weights:  85%|████████▍ | 339/399 [00:02<00:00, 202.53it/s]
+Loading weights:  90%|█████████ | 360/399 [00:02<00:00, 204.58it/s]
+Loading weights:  95%|█████████▌| 381/399 [00:02<00:00, 186.76it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 156.17it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 9453.97it/s]
+Loaded! VRAM=20.58 GB | fused_draft: 5 attn + 5 MLPs | target MLPs fused: 36
+Static KV arenas allocated! Total VRAM=21.09 GB
+Warmup complete.
+
+=== BENCHMARKING DATASET: math500 ===
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [math500 1/8] speedrun=5.37ms(tau=8.81)
+  [math500 2/8] speedrun=4.36ms(tau=8.61)
+  [math500 3/8] speedrun=4.60ms(tau=8.10)
+  [math500 4/8] speedrun=5.96ms(tau=6.91)
+  [math500 5/8] speedrun=6.23ms(tau=6.07)
+  [math500 6/8] speedrun=4.61ms(tau=8.20)
+  [math500 7/8] speedrun=6.23ms(tau=6.55)
+  [math500 8/8] speedrun=6.03ms(tau=7.10)
+
+=== BENCHMARKING DATASET: mt-bench ===
+Using the latest cached version of the dataset since HuggingFaceH4/mt_bench_prompts couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___mt_bench_prompts/default/0.0.0/e3a795c5e9a82ee40611c416b8a7786c73198991 (last modified on Tue Dec 29 09:45:57 2026).
+  [mt-bench 1/8] speedrun=6.08ms(tau=6.64)
+  [mt-bench 2/8] speedrun=11.59ms(tau=3.25)
+  [mt-bench 3/8] speedrun=11.01ms(tau=3.40)
+  [mt-bench 4/8] speedrun=15.16ms(tau=2.25)
+  [mt-bench 5/8] speedrun=3.16ms(tau=11.89)
+  [mt-bench 6/8] speedrun=15.10ms(tau=2.33)
+  [mt-bench 7/8] speedrun=15.42ms(tau=2.43)
+  [mt-bench 8/8] speedrun=6.89ms(tau=5.46)
+=== PHASE 3: REAL NVIDIA NSIGHT SYSTEMS (nsys) PROFILING ===
+--- NSYS PROFILE: r0_baseline ---
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Loading target=Qwen/Qwen3-8B and draft=z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (torch.bfloat16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:45,  8.81it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:53,  7.36it/s]
+Loading weights:   4%|▍         | 17/399 [00:00<00:06, 61.53it/s]
+Loading weights:  11%|█         | 43/399 [00:00<00:02, 129.57it/s]
+Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 140.75it/s]
+Loading weights:  21%|██        | 83/399 [00:00<00:01, 163.15it/s]
+Loading weights:  27%|██▋       | 109/399 [00:00<00:01, 190.69it/s]
+Loading weights:  33%|███▎      | 130/399 [00:00<00:01, 196.35it/s]
+Loading weights:  38%|███▊      | 151/399 [00:01<00:01, 194.37it/s]
+Loading weights:  43%|████▎     | 171/399 [00:01<00:01, 192.69it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 196.23it/s]
+Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 201.27it/s]
+Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 202.36it/s]
+Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 202.68it/s]
+Loading weights:  70%|███████   | 281/399 [00:01<00:00, 203.60it/s]
+Loading weights:  76%|███████▌  | 303/399 [00:01<00:00, 202.52it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 203.51it/s]
+Loading weights:  88%|████████▊ | 353/399 [00:01<00:00, 225.34it/s]
+Loading weights:  94%|█████████▍| 377/399 [00:02<00:00, 223.37it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 184.16it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 9436.37it/s]
+Loaded! VRAM=20.58 GB | fused_draft: 5 attn + 5 MLPs | target MLPs fused: 0
+Static KV arenas allocated! Total VRAM=20.83 GB
+Warmup complete.
+
+=== BENCHMARKING DATASET: math500 ===
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [math500 1/2] r0_baseline=6.31ms(tau=10.20)
+  [math500 2/2] r0_baseline=6.04ms(tau=10.62)
+Importer error status: The importer binary and its dependencies were not found.
+Unable to retrieve the importer version: skipping importation of the QDSTRM file.
+Generating '/tmp/nsys-report-a367.qdstrm'
+Generated:
+    /cs/home/mvasired/dflash_engine/runs/a6000_qwen3_8b/out/nsight/r0_baseline.qdstrm
+--- NSYS PROFILE: speedrun ---
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Loading target=Qwen/Qwen3-8B and draft=z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (torch.bfloat16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<01:37,  4.06it/s]
+Loading weights:   7%|▋         | 26/399 [00:00<00:04, 91.34it/s]
+Loading weights:  12%|█▏        | 49/399 [00:00<00:02, 133.25it/s]
+Loading weights:  18%|█▊        | 72/399 [00:00<00:02, 157.99it/s]
+Loading weights:  25%|██▌       | 100/399 [00:00<00:01, 193.81it/s]
+Loading weights:  31%|███▏      | 125/399 [00:00<00:01, 208.05it/s]
+Loading weights:  37%|███▋      | 148/399 [00:00<00:01, 204.34it/s]
+Loading weights:  44%|████▍     | 177/399 [00:01<00:00, 226.67it/s]
+Loading weights:  51%|█████     | 202/399 [00:01<00:00, 227.47it/s]
+Loading weights:  57%|█████▋    | 226/399 [00:01<00:00, 219.48it/s]
+Loading weights:  63%|██████▎   | 252/399 [00:01<00:00, 230.25it/s]
+Loading weights:  69%|██████▉   | 276/399 [00:01<00:00, 230.51it/s]
+Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 228.08it/s]
+Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 219.78it/s]
+Loading weights:  89%|████████▉ | 356/399 [00:01<00:00, 237.15it/s]
+Loading weights:  95%|█████████▌| 380/399 [00:01<00:00, 227.50it/s]
+Loading weights: 100%|██████████| 399/399 [00:01<00:00, 204.41it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 7233.49it/s]
+Loaded! VRAM=20.58 GB | fused_draft: 5 attn + 5 MLPs | target MLPs fused: 0
+Static KV arenas allocated! Total VRAM=20.83 GB
+Warmup complete.
+
+=== BENCHMARKING DATASET: math500 ===
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [math500 1/2] speedrun=6.32ms(tau=10.20)
+  [math500 2/2] speedrun=5.96ms(tau=10.62)
+Importer error status: The importer binary and its dependencies were not found.
+Unable to retrieve the importer version: skipping importation of the QDSTRM file.
+Generating '/tmp/nsys-report-7e6e.qdstrm'
+Generated:
+    /cs/home/mvasired/dflash_engine/runs/a6000_qwen3_8b/out/nsight/speedrun.qdstrm
+TITAN_ALL_DONE 2026-12-29T19:03:40Z

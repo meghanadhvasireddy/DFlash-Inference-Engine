@@ -1,0 +1,51 @@
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+=== TRITON KERNEL CUDA BF16 PARITY CHECK ===
+  rms_norm_max_err                    : 0.000000
+  residual_rms_norm_max_err           : 0.000000
+  swiglu_max_err                      : 0.000000
+  qkv_norm_rope_scatter_max_err       : 0.062500
+  causal_gqa_verify_attn_max_err      : 0.001953
+
+Loading Qwen/Qwen3-8B + z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (BF16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<01:49,  3.63it/s]
+Loading weights:   7%|▋         | 26/399 [00:00<00:04, 84.49it/s]
+Loading weights:  12%|█▏        | 48/399 [00:00<00:02, 127.12it/s]
+Loading weights:  18%|█▊        | 70/399 [00:00<00:02, 149.41it/s]
+Loading weights:  24%|██▎       | 94/399 [00:00<00:01, 172.01it/s]
+Loading weights:  31%|███       | 122/399 [00:00<00:01, 201.91it/s]
+Loading weights:  37%|███▋      | 147/399 [00:00<00:01, 212.28it/s]
+Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 213.49it/s]
+Loading weights:  48%|████▊     | 193/399 [00:01<00:00, 213.54it/s]
+Loading weights:  55%|█████▍    | 218/399 [00:01<00:00, 221.22it/s]
+Loading weights:  61%|██████    | 243/399 [00:01<00:00, 228.55it/s]
+Loading weights:  67%|██████▋   | 268/399 [00:01<00:00, 227.69it/s]
+Loading weights:  73%|███████▎  | 292/399 [00:01<00:00, 215.72it/s]
+Loading weights:  80%|████████  | 320/399 [00:01<00:00, 231.14it/s]
+Loading weights:  86%|████████▋ | 345/399 [00:01<00:00, 230.82it/s]
+Loading weights:  92%|█████████▏| 369/399 [00:01<00:00, 222.75it/s]
+Loading weights:  99%|█████████▉| 397/399 [00:02<00:00, 237.12it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 198.58it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 6641.09it/s]
+Fused draft: 5 attn + 5 Triton-SwiGLU MLPs + 22 Triton-RMSNorms | VRAM=20.58 GB
+
+=== STAGE 2: PACKED TARGET (36 QKV + 36 Triton-SwiGLU MLP) + CUSTOM TRITON + RAW CUDAGRAPH ===
+Captured RawCUDAGraphTargetRunner (use_triton_attn=True) in 0.36s!
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [nsys_after math500_164] tpot=8.08ms tau=9.44
+  [nsys_after math500_383] tpot=3.49ms tau=12.14
+Importer error status: The importer binary and its dependencies were not found.
+Unable to retrieve the importer version: skipping importation of the QDSTRM file.
+Generating '/tmp/nsys-report-f636.qdstrm'
+Generated:
+    /cs/home/mvasired/dflash_engine/runs/a6000_nsys_node/out/r5_triton_cg_node.qdstrm
+NSYS_NODE_DONE

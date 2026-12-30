@@ -1,0 +1,17 @@
+{
+  "experiment": "compiled_speedrun_gsm8k",
+  "hardware": "NVIDIA RTX A6000 (BF16)",
+  "cohort_sha256": "c1d057ec8130ddea0e5305012c3951fcef4f8d5c11710afbc1a9fa33211bff81",
+  "variants": [
+    "ar_baseline",
+    "r0_baseline",
+    "r3_packed_eager",
+    "r5_cuda_graph_compiled"
+  ],
+  "num_requests": 8,
+  "extra_meta": {
+    "compile_wall_s": 72.11049797502346,
+    "max_new_tokens": 512
+  },
+  "manifest_sha256": "969236cd8d21caaaaf1340c174b60acf5096ce2d07f3fea6da5fdc64c43e4fdc"
+}

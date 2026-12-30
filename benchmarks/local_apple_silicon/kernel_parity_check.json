@@ -1,0 +1,6 @@
+{
+  "max_q_err": 0.0,
+  "max_k_arena_err": 0.0,
+  "max_attn_err": 0.0,
+  "triton_active": 0.0
+}

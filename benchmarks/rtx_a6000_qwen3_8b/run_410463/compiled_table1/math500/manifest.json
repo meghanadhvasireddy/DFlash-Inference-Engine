@@ -1,0 +1,17 @@
+{
+  "experiment": "compiled_speedrun_math500",
+  "hardware": "NVIDIA RTX A6000 (BF16)",
+  "cohort_sha256": "5e22c2d3e100e14bdaa7e198219f9982ecfdde0cab2d2c9299f478082ef4dc71",
+  "variants": [
+    "ar_baseline",
+    "r0_baseline",
+    "r3_packed_eager",
+    "r5_cuda_graph_compiled"
+  ],
+  "num_requests": 8,
+  "extra_meta": {
+    "compile_wall_s": 72.11049797502346,
+    "max_new_tokens": 512
+  },
+  "manifest_sha256": "8923615bb9f02a6148708513dd46ba3d1bd221d9218c63093085946e8fea5e1a"
+}

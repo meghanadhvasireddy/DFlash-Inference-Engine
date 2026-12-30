@@ -1,0 +1,19 @@
+Processing [/home/mvasired/dflash_engine/runs/a6000_triton_cg_full/out/nsight/r5_triton_cg.sqlite] with [/usr/lib/x86_64-linux-gnu/nsight-systems/target-linux-x64/reports/nvtxsum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+50.7,217765218,42,5184886.1,5169048.5,5098475,5527331,72077.6,PushPop,r5_triton_cg.draft_b16
+11.0,47439091,2,23719545.5,23719545.5,21652650,25786441,2923031.6,PushPop,r5_triton_cg.prefill
+5.2,22424135,1,22424135.0,22424135.0,22424135,22424135,0.0,PushPop,r5_triton_cg.verify_b8
+5.0,21282603,1,21282603.0,21282603.0,21282603,21282603,0.0,PushPop,r5_triton_cg.verify_b11
+4.8,20839765,1,20839765.0,20839765.0,20839765,20839765,0.0,PushPop,r5_triton_cg.verify_b15
+4.4,18906860,1,18906860.0,18906860.0,18906860,18906860,0.0,PushPop,r5_triton_cg.verify_b7
+4.4,18727850,1,18727850.0,18727850.0,18727850,18727850,0.0,PushPop,r5_triton_cg.verify_b3
+4.2,18242183,1,18242183.0,18242183.0,18242183,18242183,0.0,PushPop,r5_triton_cg.verify_b2
+1.6,6806273,1,6806273.0,6806273.0,6806273,6806273,0.0,PushPop,r5_triton_cg.draft_b7
+1.6,6722134,1,6722134.0,6722134.0,6722134,6722134,0.0,PushPop,r5_triton_cg.draft_b8
+1.6,6661574,1,6661574.0,6661574.0,6661574,6661574,0.0,PushPop,r5_triton_cg.draft_b3
+1.2,5316433,1,5316433.0,5316433.0,5316433,5316433,0.0,PushPop,r5_triton_cg.draft_b11
+1.2,5281424,1,5281424.0,5281424.0,5281424,5281424,0.0,PushPop,r5_triton_cg.draft_b15
+1.2,5266744,1,5266744.0,5266744.0,5266744,5266744,0.0,PushPop,r5_triton_cg.draft_b2
+1.0,4118183,62,66422.3,18620.5,17380,2939560,370875.2,PushPop,CCCL:cub::DeviceScan::InclusiveScan
+0.9,3904812,42,92971.7,87844.5,84259,156459,14626.6,PushPop,r5_triton_cg.verify_b16
+

@@ -1,0 +1,136 @@
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+NVIDIA RTX A6000, 620.73.04, 49140 MiB, 8.6
+START 2026-12-29T19:29:46Z
+=== PART 1: FULL 6-BENCHMARK TABLE 1 TRITON + RAW CUDAGRAPH SPEEDRUN ===
+=== TRITON KERNEL CUDA BF16 PARITY CHECK ===
+  rms_norm_max_err                    : 0.000000
+  residual_rms_norm_max_err           : 0.000000
+  swiglu_max_err                      : 0.000000
+  qkv_norm_rope_scatter_max_err       : 0.062500
+  causal_gqa_verify_attn_max_err      : 0.001953
+
+Loading Qwen/Qwen3-8B + z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (BF16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<00:44,  8.87it/s]
+Loading weights:   1%|          | 2/399 [00:00<00:54,  7.31it/s]
+Loading weights:   5%|▌         | 21/399 [00:00<00:04, 76.66it/s]
+Loading weights:  11%|█▏        | 45/399 [00:00<00:02, 133.95it/s]
+Loading weights:  16%|█▋        | 65/399 [00:00<00:02, 155.57it/s]
+Loading weights:  22%|██▏       | 89/399 [00:00<00:01, 181.25it/s]
+Loading weights:  28%|██▊       | 113/399 [00:00<00:01, 193.95it/s]
+Loading weights:  34%|███▍      | 137/399 [00:00<00:01, 202.50it/s]
+Loading weights:  40%|████      | 160/399 [00:00<00:01, 205.60it/s]
+Loading weights:  47%|████▋     | 186/399 [00:01<00:00, 220.29it/s]
+Loading weights:  53%|█████▎    | 210/399 [00:01<00:00, 224.74it/s]
+Loading weights:  59%|█████▊    | 234/399 [00:01<00:00, 220.99it/s]
+Loading weights:  65%|██████▍   | 258/399 [00:01<00:00, 221.09it/s]
+Loading weights:  70%|███████   | 281/399 [00:01<00:00, 216.41it/s]
+Loading weights:  77%|███████▋  | 307/399 [00:01<00:00, 226.87it/s]
+Loading weights:  83%|████████▎ | 331/399 [00:01<00:00, 230.07it/s]
+Loading weights:  89%|████████▉ | 356/399 [00:01<00:00, 231.70it/s]
+Loading weights:  95%|█████████▌| 380/399 [00:01<00:00, 221.77it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 197.64it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 8648.97it/s]
+Fused draft: 5 attn + 5 Triton-SwiGLU MLPs + 22 Triton-RMSNorms | VRAM=20.58 GB
+
+=== MICROBENCH (B=16, prefix=256, RTX A6000 BF16) ===
+  0. Upstream r0_baseline verify:   35.67 ms (min 35.03 ms)
+  0b. Upstream r0_baseline draft:   6.51 ms -> Triton fused draft: 5.70 ms (1.14x)
+
+=== STAGE 1: UNMODIFIED UPSTREAM CONTROLS (ar_baseline + r0_baseline) ===
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [Control math500   ] AR=32.08ms (31.2 t/s) | r0=5.41ms (5.93x)
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Tue Dec 29 09:45:52 2026).
+  [Control gsm8k     ] AR=31.60ms (31.6 t/s) | r0=5.95ms (5.31x)
+Using the latest cached version of the dataset since math-ai/aime25 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/math-ai___aime25/default/0.0.0/563bb8404243c5f09de6ec262f2db674fe5bce9b (last modified on Tue Dec 29 09:45:53 2026).
+  [Control aime25    ] AR=32.03ms (31.2 t/s) | r0=6.82ms (4.70x)
+Using the latest cached version of the dataset since openai/openai_humaneval couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'openai_humaneval' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/openai___openai_humaneval/openai_humaneval/0.0.0/7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544 (last modified on Tue Dec 29 09:45:54 2026).
+  [Control humaneval ] AR=31.51ms (31.7 t/s) | r0=6.58ms (4.79x)
+Using the latest cached version of the dataset since google-research-datasets/mbpp couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'sanitized' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/google-research-datasets___mbpp/sanitized/0.0.0/4bb6404fdc6cacfda99d4ac4205087b89d32030c (last modified on Tue Dec 29 09:45:56 2026).
+  [Control mbpp      ] AR=31.04ms (32.2 t/s) | r0=7.06ms (4.39x)
+Using the latest cached version of the dataset since HuggingFaceH4/mt_bench_prompts couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___mt_bench_prompts/default/0.0.0/e3a795c5e9a82ee40611c416b8a7786c73198991 (last modified on Tue Dec 29 09:45:57 2026).
+  [Control mt-bench  ] AR=31.62ms (31.6 t/s) | r0=12.34ms (2.56x)
+
+=== STAGE 2: PACKED TARGET (36 QKV + 36 Triton-SwiGLU MLP) + CUSTOM TRITON + RAW CUDAGRAPH ===
+  1. r4_triton_eager verify:                 24.67 ms (max_diff_vs_r0=0.1250, top1=100.0%)
+  2. Raw CUDAGraph (packed, no Triton):      30.70 ms (vs r0: 1.162x)
+  3. Raw CUDAGraph + Triton + SDPA:          27.54 ms (min 27.52 ms, vs r0: 1.295x)
+  4. Raw CUDAGraph + Triton + Triton-Attn:   24.06 ms (min 24.06 ms, vs r0: 1.482x) | capture=0.09s
+  >>> TOTAL STEP (verify+draft): Upstream=42.18 ms -> DFlash Engine=29.76 ms (1.417x FASTER!)
+Captured RawCUDAGraphTargetRunner (use_triton_attn=True) in 0.09s!
+>>> TRITON+CG math500    | AR= 31.2 t/s | r0_DFlash=5.93x (5.41ms) | r4_Triton=4.78ms | r5_TritonCG=8.15x (3.93ms) | VS_UPSTREAM=1.374x [1.298, 1.415] (p=0.007812) | r4==r5:8/8
+>>> TRITON+CG gsm8k      | AR= 31.6 t/s | r0_DFlash=5.31x (5.95ms) | r4_Triton=4.24ms | r5_TritonCG=7.53x (4.20ms) | VS_UPSTREAM=1.417x [1.229, 1.491] (p=0.007812) | r4==r5:8/8
+>>> TRITON+CG aime25     | AR= 31.2 t/s | r0_DFlash=4.70x (6.82ms) | r4_Triton=5.85ms | r5_TritonCG=6.01x (5.33ms) | VS_UPSTREAM=1.280x [1.153, 1.335] (p=0.007812) | r4==r5:8/8
+>>> TRITON+CG humaneval  | AR= 31.7 t/s | r0_DFlash=4.79x (6.58ms) | r4_Triton=4.76ms | r5_TritonCG=6.69x (4.71ms) | VS_UPSTREAM=1.398x [1.119, 1.577] (p=0.007812) | r4==r5:8/8
+>>> TRITON+CG mbpp       | AR= 32.2 t/s | r0_DFlash=4.39x (7.06ms) | r4_Triton=5.69ms | r5_TritonCG=5.73x (5.41ms) | VS_UPSTREAM=1.305x [1.258, 1.347] (p=0.007812) | r4==r5:8/8
+>>> TRITON+CG mt-bench   | AR= 31.6 t/s | r0_DFlash=2.56x (12.34ms) | r4_Triton=8.98ms | r5_TritonCG=3.56x (8.88ms) | VS_UPSTREAM=1.390x [1.132, 1.408] (p=0.007812) | r4==r5:8/8
+=== PART 2: REAL NVIDIA NSIGHT SYSTEMS AFTER-PROFILE (r5_triton_cudagraph, node-level graph trace) ===
+Using nsys graph flag: 
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+=== TRITON KERNEL CUDA BF16 PARITY CHECK ===
+  rms_norm_max_err                    : 0.000000
+  residual_rms_norm_max_err           : 0.000000
+  swiglu_max_err                      : 0.000000
+  qkv_norm_rope_scatter_max_err       : 0.062500
+  causal_gqa_verify_attn_max_err      : 0.001953
+
+Loading Qwen/Qwen3-8B + z-lab/Qwen3-8B-DFlash-b16 on NVIDIA RTX A6000 (BF16) ...
+
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/399 [00:00<01:43,  3.85it/s]
+Loading weights:   4%|▍         | 17/399 [00:00<00:06, 57.49it/s]
+Loading weights:  10%|▉         | 39/399 [00:00<00:03, 106.96it/s]
+Loading weights:  15%|█▌        | 60/399 [00:00<00:02, 136.38it/s]
+Loading weights:  20%|██        | 81/399 [00:00<00:02, 153.61it/s]
+Loading weights:  26%|██▌       | 103/399 [00:00<00:01, 169.21it/s]
+Loading weights:  31%|███       | 122/399 [00:00<00:01, 172.32it/s]
+Loading weights:  36%|███▌      | 144/399 [00:01<00:01, 184.67it/s]
+Loading weights:  41%|████      | 164/399 [00:01<00:01, 180.72it/s]
+Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 172.15it/s]
+Loading weights:  51%|█████     | 203/399 [00:01<00:01, 177.44it/s]
+Loading weights:  58%|█████▊    | 230/399 [00:01<00:00, 201.73it/s]
+Loading weights:  63%|██████▎   | 251/399 [00:01<00:00, 201.36it/s]
+Loading weights:  68%|██████▊   | 273/399 [00:01<00:00, 204.32it/s]
+Loading weights:  74%|███████▍  | 295/399 [00:01<00:00, 208.73it/s]
+Loading weights:  79%|███████▉  | 317/399 [00:01<00:00, 201.95it/s]
+Loading weights:  85%|████████▍ | 338/399 [00:02<00:00, 185.30it/s]
+Loading weights:  90%|████████▉ | 358/399 [00:02<00:00, 186.26it/s]
+Loading weights:  95%|█████████▌| 380/399 [00:02<00:00, 193.27it/s]
+Loading weights: 100%|██████████| 399/399 [00:02<00:00, 173.12it/s]
+
+Loading weights:   0%|          | 0/58 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 58/58 [00:00<00:00, 7624.57it/s]
+Fused draft: 5 attn + 5 Triton-SwiGLU MLPs + 22 Triton-RMSNorms | VRAM=20.58 GB
+
+=== STAGE 2: PACKED TARGET (36 QKV + 36 Triton-SwiGLU MLP) + CUSTOM TRITON + RAW CUDAGRAPH ===
+Captured RawCUDAGraphTargetRunner (use_triton_attn=True) in 0.33s!
+Using the latest cached version of the dataset since HuggingFaceH4/MATH-500 couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /cs/home/mvasired/dflash_engine/hf_cache/datasets/HuggingFaceH4___math-500/default/0.0.0/6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be (last modified on Tue Dec 29 09:45:53 2026).
+  [nsys_after math500_164] tpot=3.33ms tau=9.44
+  [nsys_after math500_383] tpot=2.57ms tau=12.14
+Importer error status: The importer binary and its dependencies were not found.
+Unable to retrieve the importer version: skipping importation of the QDSTRM file.
+Generating '/tmp/nsys-report-eb14.qdstrm'
+Generated:
+    /cs/home/mvasired/dflash_engine/runs/a6000_triton_cg_full/out/nsight/r5_triton_cg.qdstrm
+TRITON_CG_FULL_DONE 2026-12-29T19:45:59Z

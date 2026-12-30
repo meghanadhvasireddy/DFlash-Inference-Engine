@@ -1,0 +1,14 @@
+{
+  "audit_passed": true,
+  "all_variants_token_exact": true,
+  "num_requests": 2,
+  "manifest_sha256": "63a25e49d6b6ccbce7ea9b3e6ced0101179da2923a18ccb43b2b35c3092e0149",
+  "cohort_sha256": "5e855957b330bbd8b25bf5fa0e2dbe74564aa19a73f93e1b7bf42988495a86e2",
+  "latency": {
+    "r0_baseline": {
+      "median_tpot_ms": 6.176578052645709,
+      "p95_tpot_ms": 6.29861831459948
+    }
+  },
+  "comparisons": {}
+}

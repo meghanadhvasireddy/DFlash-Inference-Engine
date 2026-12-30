@@ -1,0 +1,24 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "kernel_parity": {
+    "rms_norm_max_err": 0.0,
+    "residual_rms_norm_max_err": 0.0,
+    "swiglu_max_err": 0.0,
+    "qkv_norm_rope_scatter_max_err": 0.0625,
+    "causal_gqa_verify_attn_max_err": 0.001953125
+  },
+  "r0_verify_ms": 35.66701052477583,
+  "r0_draft_ms": 6.510045030154288,
+  "triton_draft_ms": 5.701550515368581,
+  "triton_eager_verify_ms": 24.670929997228086,
+  "raw_cg_plain_verify_ms": 30.698947492055595,
+  "raw_cg_triton_sdpa_verify_ms": 27.543119445908815,
+  "raw_cg_triton_attn_verify_ms": 24.062723445240408,
+  "best_use_triton_attn": true,
+  "capture_wall_s": 0.09455351496580988,
+  "verify_speedup_vs_r0": 1.4822516082164734,
+  "draft_speedup_vs_r0": 1.1418025697757834,
+  "total_step_speedup_vs_r0": 1.4170362633655573,
+  "max_logit_diff_vs_r0": 0.125,
+  "top1_match_vs_r0": 1.0
+}
